@@ -13,7 +13,7 @@
 (async function(){
   'use strict';
 
-  const CORE_URL = './PROSE_editor_core.html';
+  const CORE_URL = './editorial-suite_core.html';
 
   function requiredReplace(source, before, after, label){
     if(!source.includes(before)){
@@ -30,7 +30,7 @@
     html = requiredReplace(
       html,
       'const candidates=["../templates/manifest.json","./templates/manifest.json"];',
-      'const candidates=["../templates/mini-cloud.json","./templates/mini-cloud.json","../templates/manifest.json","./templates/manifest.json"];',
+      'const candidates=["../../../templates/mini-cloud.json","../../../templates/manifest.json"];',
       'template registry candidates'
     );
 
