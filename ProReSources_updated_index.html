@@ -475,12 +475,12 @@ img,svg{max-width:100%}
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Sovereign · Local-first · Browser-based</p>
+      <p class="eyebrow" data-i18n-public data-i18n-domain="technology">Sovereign · Local-first · Browser-based</p>
       <h1 id="heroTitle">ProReSources</h1>
-      <p class="hero-subtitle">Professional Tool Matrix</p>
-      <p class="hero-copy">A clear, categorized workspace for writing, research, communication, media, audio, code, design, files, organization, asset production, and independent professional work.</p>
+      <p class="hero-subtitle" data-i18n-public data-i18n-domain="technology">Professional Tool Matrix</p>
+      <p class="hero-copy" data-i18n-public data-i18n-domain="technology">A clear, categorized workspace for writing, research, communication, media, audio, code, design, files, organization, asset production, and independent professional work.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#catalog">Browse All Tools</a>
+        <a class="btn btn-primary" href="#catalog" data-i18n-public data-i18n-domain="technology">Browse All Tools</a>
         <a class="btn btn-secondary" id="heroProse" href="#">Open PROSE Editorial Gateway</a>
         <a class="btn btn-secondary" id="heroEvidence" href="#">Evidence & Citation Studio</a>
         <a class="btn btn-secondary" id="heroFleaPit" href="#">Movies & Media at FleaPit</a>
@@ -498,9 +498,9 @@ img,svg{max-width:100%}
   <section class="section section-alt" id="launch" aria-labelledby="launchTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Quick launch</p>
-        <h2 id="launchTitle">Start with the right workspace</h2>
-        <p>The most frequently needed tools are grouped by purpose so visitors can begin without searching the full catalog.</p>
+        <p class="kicker" data-i18n-public data-i18n-domain="technology">Quick launch</p>
+        <h2 id="launchTitle" data-i18n-public data-i18n-domain="technology">Start with the right workspace</h2>
+        <p data-i18n-public data-i18n-domain="technology">The most frequently needed tools are grouped by purpose so visitors can begin without searching the full catalog.</p>
       </div>
       <div class="launch-groups" id="launchGroups"></div>
     </div>
@@ -509,9 +509,9 @@ img,svg{max-width:100%}
   <section class="section" id="catalog" aria-labelledby="catalogTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Live tool registry</p>
-        <h2 id="catalogTitle">Professional tools by category</h2>
-        <p>Search by task, title, format, or filename. Live tools are separated from future construction sites so finished applications remain easy to find.</p>
+        <p class="kicker" data-i18n-public data-i18n-domain="technology">Live tool registry</p>
+        <h2 id="catalogTitle" data-i18n-public data-i18n-domain="technology">Professional tools by category</h2>
+        <p data-i18n-public data-i18n-domain="technology">Search by task, title, format, or filename. Live tools are separated from future construction sites so finished applications remain easy to find.</p>
       </div>
 
       <div class="catalog-shell">
@@ -533,8 +533,8 @@ img,svg{max-width:100%}
   <section class="section section-alt" id="roadmap" aria-labelledby="roadmapTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Future construction</p>
-        <h2 id="roadmapTitle">Professional tools in development</h2>
+        <p class="kicker" data-i18n-public data-i18n-domain="technology">Future construction</p>
+        <h2 id="roadmapTitle" data-i18n-public data-i18n-domain="technology">Professional tools in development</h2>
         <p>Reserved concepts are grouped by purpose rather than mixed into the live catalog. Private Administration tools such as RouteKeeper and One Door remain intentionally excluded.</p>
       </div>
       <div class="roadmap-stack" id="roadmapGrid"></div>
@@ -544,9 +544,9 @@ img,svg{max-width:100%}
   <section class="section" id="documentation" aria-labelledby="documentationTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Project records</p>
-        <h2 id="documentationTitle">Documentation and architecture</h2>
-        <p>Repository guidance, architecture, deployment records, and supporting documentation for ProReSources, the 333 Network, and the Evidence & Citation Studio.</p>
+        <p class="kicker" data-i18n-public data-i18n-domain="technology">Project records</p>
+        <h2 id="documentationTitle" data-i18n-public data-i18n-domain="technology">Documentation and architecture</h2>
+        <p data-i18n-public data-i18n-domain="technology">Repository guidance, architecture, deployment records, and supporting documentation for ProReSources, the 333 Network, and the Evidence & Citation Studio.</p>
       </div>
       <div class="docs-grid" id="docsGrid"></div>
     </div>
@@ -555,8 +555,8 @@ img,svg{max-width:100%}
   <section class="section section-alt" id="network" aria-labelledby="networkTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Connected matrix</p>
-        <h2 id="networkTitle">Verve N Veda landing pages</h2>
+        <p class="kicker" data-i18n-public data-i18n-domain="technology">Connected matrix</p>
+        <h2 id="networkTitle" data-i18n-public data-i18n-domain="technology">Verve N Veda landing pages</h2>
         <p>The current ProReSources page and Administration are intentionally omitted here. Administration remains available only through the protected Verve N Veda gateway.</p>
       </div>
       <div class="network-panels" id="networkPanels"></div>
@@ -969,5 +969,9 @@ document.addEventListener("keydown", event => {
 <script>VNV_TICKER.autoPopulate({label:"ProReSources Quick Links",max:12});</script>
 <script>VNV_HEADER.mount({"title":"ProReSources","subtitle":"Professional Tool Matrix","icon":"PR","home":"#top","actions":[{"label":"Launchpad","href":"#launch"},{"label":"Tools","href":"#catalog"},{"label":"Roadmap","href":"#roadmap"},{"label":"Matrix Menu","href":"#matrix-menu"},{"label":"Verve N Veda","href":"https://vervenveda.com/"}]});</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261202-universal-rc5" defer></script>
 </body>
 </html>
