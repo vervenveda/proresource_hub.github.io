@@ -1024,11 +1024,46 @@
       .reveal{opacity:1;transform:none}
     }
   </style>
+<style id="prose-ui01">
+:root{--ink:#292e2a;--ink-soft:#414741;--paper:#e8dfca;--paper-bright:#faf8f0;--wine:#454b43;--wine-deep:#292e2a;--wine-soft:#62685e;--line:rgba(41,46,42,.18)}
+.prose-breadcrumbs{text-align:center;padding:11px 16px;background:#faf8f0;font-size:16px;line-height:1.5}
+.prose-breadcrumbs a{text-decoration:none}
+.hero{background:#292e2a;color:#faf8f0;min-height:calc(100svh - 155px)}
+.hero-inner{padding:clamp(66px,10vh,140px) 0;gap:0}
+.hero .eyebrow{font-size:33px;letter-spacing:.04em;color:#e8dfca;font-weight:400}
+.hero .hero-title{font-family:var(--ceremonial);font-size:66px;line-height:1.12;color:#faf8f0;font-weight:400;margin:24px 0}
+.hero-aside{border:0;margin:0;padding:0}
+.hero .hero-subtitle{font-size:24px;letter-spacing:.04em;color:#faf8f0;font-weight:400}
+.hero-actions{margin-top:48px}
+.secondary-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:min(100%,690px)}
+.hero .button{background:#faf8f0;color:#292e2a;border:1px solid #faf8f0;font-size:16px;letter-spacing:0;text-transform:none;font-weight:400;min-height:44px}
+.hero .button:hover,.hero .button:focus-visible{background:#e8dfca;color:#292e2a}
+.prose-overview{max-width:900px;margin:33px auto 0;text-align:center}
+.hero-metrics{margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+.welcome-section{padding:66px 18px}
+.welcome-copy h2,.section-heading h2{font-size:clamp(33px,4vw,48px);font-weight:400;line-height:1.2}
+.pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pillar-card{--accent:#292e2a!important;background:#faf8f0}
+.network-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#main :is(button,.button,.pillar-card,.repo-card,.gateway-card,.future,.spotlight-primary,.spotlight-secondary,.chip,input,select),#prose-feature-dialog{border-radius:7px}
+#main :is(p,small,label,button,.button,.metric span,.status-label,.status-item span,.pillar-number,.pillar-open,.result-count,.chip,.gateway-note,.repo-card p,.future span){font-size:max(16px,1em)}
+#main .hero .eyebrow{font-size:33px}
+#main .hero .hero-subtitle{font-size:24px}
+#main :is(.pillar-card,.repo-card,.future,.gateway-card) :is(h3,strong){font-weight:400}
+.site-footer,.site-footer .footer-inner{text-align:center;background:#292e2a;color:#faf8f0;display:block}
+.site-footer :is(p,div){color:#faf8f0;font-size:14px}
+#prose-feature-dialog{max-width:min(520px,calc(100vw - 32px));padding:28px;background:#faf8f0;color:#292e2a;border:1px solid #292e2a;font-size:16px}
+#prose-feature-dialog::backdrop{background:rgba(20,24,21,.55)}
+#prose-feature-dialog .button{background:#292e2a;color:#faf8f0;border-radius:7px;font-size:16px;text-transform:none;font-weight:400}
+#prose-feature-dialog form{margin-top:16px}
+@media(max-width:760px){.network-grid,.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .eyebrow,#main .hero .eyebrow{font-size:clamp(22px,5vw,33px)}.hero .hero-title{font-size:clamp(44px,12vw,66px)}.secondary-actions{grid-template-columns:1fr}.hero{min-height:0}.hero-inner{padding:66px 0}}
+@media(max-width:440px){.pillar-grid,.network-grid{grid-template-columns:1fr}}
+</style>
 </head>
-<body>
+<body data-vnv-header-title="PROSE™" data-vnv-header-icon="V" data-vnv-header-home="https://vervenveda.com/">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
+  <header class="site-header" data-vnv-header-legacy>
     <div class="header-inner">
       <a class="brand" href="https://vervenveda.github.io/proresource_hub.github.io/" aria-label="Return to ProReSources">
         <span class="brand-mark" aria-hidden="true">P</span>
@@ -1050,25 +1085,19 @@
     </div>
   </header>
 
+  <nav class="prose-breadcrumbs" aria-label="Breadcrumb"><a href="https://vervenveda.com/">Verve N Veda</a> <span aria-hidden="true">›</span> <a href="../../index.html">ProReSources</a> <span aria-hidden="true">›</span> <span aria-current="page">PROSE</span></nav>
   <main id="main">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-inner">
-        <div class="editorial-mark reveal" aria-hidden="true">
-          <div class="mark-book"><span class="mark-page"></span><span class="mark-page"></span></div>
-          <span class="mark-pen"></span>
-        </div>
-
         <div class="reveal">
-          <p class="eyebrow">Write · Refine · Preserve · Publish</p>
+          <p class="eyebrow">Verve N Veda · ProReSources</p>
           <h1 class="hero-title" id="heroTitle">PROSE™</h1>
         </div>
 
         <div class="hero-aside reveal">
           <p class="hero-subtitle">Editorial & Inspiration Gateway</p>
-          <p class="hero-copy">A protected writing room at the center of a broader editorial world—research, education, reflection, visual inspiration, music, publishing, media preparation, and preservation across Verve N Veda.</p>
 
           <div class="hero-actions">
-            <a class="enter-suite" href="Editorial Suite/editingsuite_index.html"><span>Enter the PROSE Suite</span><span aria-hidden="true">→</span></a>
             <div class="secondary-actions">
               <a class="button button-secondary" href="Editorial Suite/editingsuite_index.html?resume=1">Resume Writing</a>
               <a class="button button-secondary" href="Editorial Suite/editingsuite_index.html?new=1">New Document</a>
@@ -1077,20 +1106,22 @@
           </div>
         </div>
 
-        <div class="hero-metrics reveal">
-          <div class="metric"><strong>1</strong><span>complete sovereign editorial suite</span></div>
-          <div class="metric"><strong id="editorialCount">13</strong><span>connected editorial destinations</span></div>
-          <div class="metric"><strong id="networkCount">24</strong><span>Verve N Veda repositories</span></div>
-          <div class="metric"><strong>Local</strong><span>private browser-first writing</span></div>
-        </div>
       </div>
     </section>
 
     <section class="welcome-section" aria-labelledby="welcomeTitle">
       <div class="welcome-copy reveal">
         <p class="kicker">Welcome to the writing room</p>
-        <h2 id="welcomeTitle">One suite.<br>Every stage of the written work.</h2>
+        <h2 id="welcomeTitle">About PROSE</h2>
         <p>Begin with the page, then move naturally into research, reflection, art, sound, media, publishing, and preservation without turning the editor itself into a crowded collection of unrelated tools.</p>
+      </div>
+      <div class="prose-overview" aria-label="Workspace overview">
+        <div class="hero-metrics reveal">
+          <div class="metric"><strong>1</strong><span>complete sovereign editorial suite</span></div>
+          <div class="metric"><strong id="editorialCount">13</strong><span>connected editorial destinations</span></div>
+          <div class="metric"><strong id="networkCount">24</strong><span>Verve N Veda repositories</span></div>
+          <div class="metric"><strong>Local</strong><span>private browser-first writing</span></div>
+        </div>
       </div>
     </section>
 
@@ -1143,7 +1174,7 @@
             <a class="button" href="Editorial Suite/editingsuite_index.html">Enter the Writing Room <span aria-hidden="true">→</span></a>
           </article>
 
-          <aside class="spotlight-secondary reveal" aria-label="Local PROSE workspace status">
+          <aside class="spotlight-secondary reveal" data-private data-i18n-ignore data-vnv-no-dictionary aria-label="Local PROSE workspace status">
             <p class="kicker">This browser</p>
             <div class="workspace-status">
               <div class="status-item"><span class="status-label">Writing room</span><div><strong id="draftHeading">Checking…</strong><span id="draftDescription">Looking for a protected local document.</span></div></div>
@@ -1492,7 +1523,7 @@
     lastFocusedElement=document.activeElement;
     $("menuDrawer").classList.add("open");
     $("menuDrawer").setAttribute("aria-hidden","false");
-    $("menuButton").setAttribute("aria-expanded","true");
+    $("menuButton")?.setAttribute("aria-expanded","true");
     document.body.classList.add("menu-open");
     setTimeout(()=>$("menuSearch").focus(),70);
   }
@@ -1500,7 +1531,7 @@
   function closeMenu(){
     $("menuDrawer").classList.remove("open");
     $("menuDrawer").setAttribute("aria-hidden","true");
-    $("menuButton").setAttribute("aria-expanded","false");
+    $("menuButton")?.setAttribute("aria-expanded","false");
     document.body.classList.remove("menu-open");
     $("menuSearch").value="";
     drawerCategory="All";
@@ -1616,6 +1647,29 @@
   audit();
   </script>
 
+<dialog id="prose-feature-dialog"><h2 id="prose-feature-title"></h2><p id="prose-feature-copy"></p><a class="button" id="prose-feature-link">Open tool</a><form method="dialog"><button class="button">Close</button></form></dialog>
+<script>
+(()=>{const d=document.getElementById("prose-feature-dialog");let trigger;d.setAttribute("aria-labelledby","prose-feature-title");document.querySelectorAll(".pillar-card").forEach(a=>a.addEventListener("click",e=>{if(!d.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;document.getElementById("prose-feature-title").textContent=a.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=a.querySelector("p").textContent;const link=document.getElementById("prose-feature-link");link.href=a.href;link.onclick=()=>d.close();d.showModal()}));d.addEventListener("close",()=>trigger?.focus());})();
+window.KhaemenesClassToolsConfigV1={id:"prose-gateway",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[
+{type:"link",label:"Write",href:"Editorial Suite/editingsuite_index.html"},
+{type:"link",label:"Resume",href:"Editorial Suite/editingsuite_index.html?resume=1"},
+{type:"link",label:"Library",href:"Editorial Suite/editingsuite_index.html?library=1"},
+{type:"link",label:"New",href:"Editorial Suite/editingsuite_index.html?new=1"},
+{type:"link",label:"Studio",href:"writers-studio.html"},
+{type:"link",label:"Research",href:"#editorialDirectory"}
+]};
+</script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{window.VNV333Ticker?.mount();window.VNV_TICKER?.autoPopulate({label:"PROSE Editorial Tools",max:14});const header=window.VNV_HEADER?.mount({title:"PROSE™",icon:"V",home:"https://vervenveda.com/",replaceLegacy:true,legacySelectors:["header.site-header"]});if(header){document.getElementById("menuDrawer")?.setAttribute("hidden","");}});
+</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261203-universal-rc11" defer></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 </body>
 </html>
