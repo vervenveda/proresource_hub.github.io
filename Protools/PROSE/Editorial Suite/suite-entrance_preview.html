@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROSE™ — Sovereign Editorial Suite</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f0;--cream:#fffefa;--ink:#292e2a;--line:#dadcd5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}button,summary{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid #70796d;outline-offset:3px}
+.suite-fallback{display:flex;justify-content:space-between;padding:10px 20px;background:var(--cream)}
+.suite-breadcrumbs{text-align:center;padding:12px 16px;background:var(--cream);font-size:16px}
+.suite-breadcrumbs a{text-decoration:none}
+.suite-hero{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(66px,10vh,120px) 20px}
+.suite-eyebrow{font:400 clamp(22px,4vw,33px)/1.3 Georgia,serif;margin:0 0 20px}
+h1{font:400 clamp(48px,8vw,66px)/1.1 "Cinzel",Georgia,serif;margin:0 0 16px}
+.suite-descriptor{font:400 24px/1.4 Georgia,serif;margin:0}
+.suite-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:720px;margin:40px auto 0}
+.suite-button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid var(--ink);border-radius:7px;background:var(--ink);color:var(--cream);text-decoration:none;text-align:center;font-size:16px;font-weight:400}
+.suite-hero .suite-button{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.suite-button:hover{background:#e8e8e0;color:var(--ink)}
+.suite-section{max-width:1000px;margin:auto;padding:48px 20px;text-align:center}
+.suite-section h2{font:400 33px/1.2 Georgia,serif;margin:0 0 18px}
+.suite-section p{max-width:720px;margin:0 auto 18px}
+.suite-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.suite-feature{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:7px;padding:24px;min-height:138px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.suite-feature strong{font:400 24px Georgia,serif}
+.suite-feature:hover{border-color:var(--ink)}
+dialog{max-width:min(540px,calc(100vw - 32px));width:100%;border:1px solid var(--line);border-radius:7px;padding:28px;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:rgba(41,46,42,.55)}dialog h2{font:400 28px Georgia,serif}dialog form{margin-top:8px}dialog form button{width:100%;background:var(--cream);color:var(--ink)}
+.suite-footer{background:var(--ink);color:var(--cream);text-align:center;padding:24px 16px;font-size:14px}
+@media(max-width:600px){.suite-actions{grid-template-columns:1fr}.suite-features{grid-template-columns:1fr}.suite-hero{padding:55px 16px}}
+</style>
+</head>
+<body>
+<header class="suite-fallback" data-vnv-header-legacy><a href="https://vervenveda.com/">Verve N Veda</a><a href="../editorial-gateway.html">PROSE Gateway</a></header>
+<nav class="suite-breadcrumbs" aria-label="Breadcrumb"><a href="https://vervenveda.com/">Verve N Veda</a> › <a href="../../../index.html">ProReSources</a> › <a href="../editorial-gateway.html">PROSE</a> › <span aria-current="page">Editorial Suite</span></nav>
+<main id="main">
+<section class="suite-hero" aria-labelledby="suite-title">
+<p class="suite-eyebrow">Verve N Veda · ProReSources</p><h1 id="suite-title">PROSE™</h1><p class="suite-descriptor">Sovereign Editorial Suite</p>
+<div class="suite-actions"><a class="suite-button" href="editingsuite_index.html?resume=1">Resume Writing</a><a class="suite-button" href="editingsuite_index.html?new=1">New Document</a><a class="suite-button" href="editingsuite_index.html?library=1">Document Library</a></div>
+</section>
+<section class="suite-section" aria-labelledby="about-title"><h2 id="about-title">About PROSE</h2><p>A free, local-first editorial environment for composing, revising, preserving and publishing your work. Your writing workspace is separate from this public entrance.</p></section>
+<section class="suite-section" aria-labelledby="features-title"><h2 id="features-title">Editorial Features</h2><div class="suite-features">
+<button class="suite-feature" type="button" data-feature="write"><strong>Write &amp; Format</strong><span>Composition and document formatting</span></button>
+<button class="suite-feature" type="button" data-feature="review"><strong>Review &amp; Refine</strong><span>Editorial tools and writing analysis</span></button>
+<button class="suite-feature" type="button" data-feature="preserve"><strong>Preserve &amp; Publish</strong><span>Library, versions and export</span></button>
+<button class="suite-feature" type="button" data-feature="resources"><strong>Writing Resources</strong><span>Templates and creative writing tools</span></button>
+</div></section>
+</main>
+<footer class="suite-footer">PROSE™ · Verve N Veda · ProReSources<br><a href="../editorial-gateway.html">Return to PROSE Gateway</a></footer>
+<dialog id="suite-feature-dialog" aria-labelledby="suite-dialog-title"><h2 id="suite-dialog-title"></h2><p id="suite-dialog-copy"></p><a class="suite-button" id="suite-dialog-link" href="editingsuite_index.html">Open Workspace</a><form method="dialog"><button class="suite-button">Close</button></form></dialog>
+<script>
+(()=>{const features={write:["Write & Format","Compose and format documents with typography, lists, images and links.","editingsuite_index.html","Open Workspace"],review:["Review & Refine","Use comments, find and replace, revision checklist and local Aurora Editorial Lens.","editingsuite_index.html","Open Workspace"],preserve:["Preserve & Publish","Manage local documents, versions and export through the suite.","editingsuite_index.html?library=1","Open Library"],resources:["Writing Resources","Explore the writing studio or choose templates inside the editorial workspace.","../writers-studio.html","Open Studio"]};const dialog=document.getElementById("suite-feature-dialog");let trigger;document.querySelectorAll("[data-feature]").forEach(button=>button.addEventListener("click",()=>{const entry=features[button.dataset.feature];trigger=button;document.getElementById("suite-dialog-title").textContent=entry[0];document.getElementById("suite-dialog-copy").textContent=entry[1];const link=document.getElementById("suite-dialog-link");link.href=entry[2];link.textContent=entry[3];dialog.showModal()}));dialog.addEventListener("close",()=>trigger?.focus())})();
+window.KhaemenesClassToolsConfigV1={id:"prose-suite-entrance",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[{type:"link",label:"Write",href:"editingsuite_index.html"},{type:"link",label:"Resume",href:"editingsuite_index.html?resume=1"},{type:"link",label:"New",href:"editingsuite_index.html?new=1"},{type:"link",label:"Library",href:"editingsuite_index.html?library=1"},{type:"link",label:"Studio",href:"../writers-studio.html"},{type:"link",label:"Handwriting",href:"../Handwriting Lab/handwriting-lab.html"}]};
+</script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{window.VNV333Ticker?.mount();window.VNV_TICKER?.autoPopulate({label:"PROSE Editorial Tools",max:14});window.VNV_HEADER?.mount({title:"PROSE™",icon:"V",home:"https://vervenveda.com/",replaceLegacy:true,legacySelectors:["header.suite-fallback"]})});
+</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261203-universal-rc12" defer></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+</body></html>
