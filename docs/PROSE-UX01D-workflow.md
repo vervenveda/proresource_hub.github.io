@@ -1,0 +1,3 @@
+# PROSE-UX01D — Canonical editing workspace chrome
+
+Preview only. Reuses VNV shared ticker/header/hamburger/toolbar and language RC12 assets. Translator forced offline-only; entire editor marked private, ignored, no-online, no-dictionary and translate=no. Preview CSP permits only named canonical script paths; production CSP and editor unchanged. Same-origin scripts still have access to DOM and origin storage; namespace isolation is not a security boundary. Do not use real manuscripts in preview. Mocked assembly and inline syntax passed; live rendering, ticker exclusions, toolbar callbacks, privacy/network audit and print tests outstanding. Production promotion requires verified trust boundary. No external translator loader added.
