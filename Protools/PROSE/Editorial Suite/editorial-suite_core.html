@@ -4935,6 +4935,10 @@ body{
   }else{
     loadDocFromStorage();
   }
+  if(launchParams.get("templates")==="1"){
+    activatePanel("templates");
+    setTimeout(()=>$("#prose-panel-templates")?.scrollIntoView({behavior:"smooth",block:"center"}),120);
+  }
   if(launchParams.get("library")==="1"){
     activatePanel("library");
     setTimeout(()=>$("#prose-panel-library")?.scrollIntoView({behavior:"smooth",block:"center"}),120);

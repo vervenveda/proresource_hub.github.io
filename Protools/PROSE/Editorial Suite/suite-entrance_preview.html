@@ -21,12 +21,9 @@ h1{font:400 clamp(48px,8vw,66px)/1.1 "Cinzel",Georgia,serif;margin:0 0 16px}
 .suite-section{max-width:1000px;margin:auto;padding:48px 20px;text-align:center}
 .suite-section h2{font:400 33px/1.2 Georgia,serif;margin:0 0 18px}
 .suite-section p{max-width:720px;margin:0 auto 18px}
-.suite-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.suite-feature{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:7px;padding:24px;min-height:138px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.suite-feature strong{font:400 24px Georgia,serif}
-.suite-feature:hover{border-color:var(--ink)}
-dialog{max-width:min(540px,calc(100vw - 32px));width:100%;border:1px solid var(--line);border-radius:7px;padding:28px;background:var(--cream);color:var(--ink)}
-dialog::backdrop{background:rgba(41,46,42,.55)}dialog h2{font:400 28px Georgia,serif}dialog form{margin-top:8px}dialog form button{width:100%;background:var(--cream);color:var(--ink)}
+.suite-tools-section{width:min(100%,1000px)}
+.suite-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:760px;margin:0 auto}
+.suite-features .suite-button{min-height:48px;height:100%;line-height:1.3;font-weight:400;border-radius:7px}
 #main{flex:1 0 auto}
 .suite-footer{flex-shrink:0;margin-top:auto;background:var(--ink);color:var(--cream);text-align:center;padding:24px 16px;font-size:14px}
 @media(max-width:600px){.suite-features{grid-template-columns:1fr}.suite-hero{padding:55px 16px}}
@@ -40,17 +37,21 @@ dialog::backdrop{background:rgba(41,46,42,.55)}dialog h2{font:400 28px Georgia,s
 <p class="suite-eyebrow">Verve N Veda · ProReSources</p><h1 id="suite-title">PROSE™</h1><p class="suite-descriptor">Sovereign Editorial Suite</p>
 </section>
 <section class="suite-section" aria-labelledby="about-title"><h2 id="about-title">About PROSE</h2><p>A free, local-first editorial environment for composing, revising, preserving and publishing your work. Your writing workspace is separate from this public entrance.</p></section>
-<section class="suite-section" aria-labelledby="features-title"><h2 id="features-title">Editorial Features</h2><div class="suite-features">
-<button class="suite-feature" type="button" data-feature="write"><strong>Write &amp; Format</strong><span>Composition and document formatting</span></button>
-<button class="suite-feature" type="button" data-feature="review"><strong>Review &amp; Refine</strong><span>Editorial tools and writing analysis</span></button>
-<button class="suite-feature" type="button" data-feature="preserve"><strong>Preserve &amp; Publish</strong><span>Library, versions and export</span></button>
-<button class="suite-feature" type="button" data-feature="resources"><strong>Writing Resources</strong><span>Templates and creative writing tools</span></button>
+<section class="suite-section suite-tools-section" aria-labelledby="features-title"><h2 id="features-title">Editorial Tools &amp; Resources</h2><div class="suite-features">
+<a class="suite-button" href="../editorial-gateway.html">Editorial Gateway</a>
+<a class="suite-button" href="editingsuite_index.html">Editing Suite</a>
+<a class="suite-button" href="editingsuite_index.html?templates=1">Template Library</a>
+<a class="suite-button" href="../Handwriting%20Lab/handwriting-lab.html">Handwriting Lab</a>
+<a class="suite-button" href="../writers-studio.html">Writers Studio</a>
+<a class="suite-button" href="../../DailySpark%E2%84%A2_task_studio_index.html">Daily Spark Task Studio</a>
+<a class="suite-button" href="../../KhaeZip%E2%84%A2_index.html">KhaeZip</a>
+<a class="suite-button" href="../../SixBit_Bun_index.html">SixBit Bun</a>
+<a class="suite-button" href="https://vervenveda.com/aurora.github.io/">Aurora (Home)</a>
+<a class="suite-button" href="../../PLERA%E2%84%A2%20Search%20Gate_index.html">Plera Search Gate</a>
 </div></section>
 </main>
 <footer class="suite-footer">PROSE™ · Verve N Veda · ProReSources<br><a href="../editorial-gateway.html">Return to PROSE Gateway</a></footer>
-<dialog id="suite-feature-dialog" aria-labelledby="suite-dialog-title"><h2 id="suite-dialog-title"></h2><p id="suite-dialog-copy"></p><a class="suite-button" id="suite-dialog-link" href="editingsuite_index.html">Open Workspace</a><form method="dialog"><button class="suite-button">Close</button></form></dialog>
 <script>
-(()=>{const features={write:["Write & Format","Compose and format documents with typography, lists, images and links.","editingsuite_index.html","Open Workspace"],review:["Review & Refine","Use comments, find and replace, revision checklist and local Aurora Editorial Lens.","editingsuite_index.html","Open Workspace"],preserve:["Preserve & Publish","Manage local documents, versions and export through the suite.","editingsuite_index.html?library=1","Open Library"],resources:["Writing Resources","Explore the writing studio or choose templates inside the editorial workspace.","../writers-studio.html","Open Studio"]};const dialog=document.getElementById("suite-feature-dialog");let trigger;document.querySelectorAll("[data-feature]").forEach(button=>button.addEventListener("click",()=>{const entry=features[button.dataset.feature];trigger=button;document.getElementById("suite-dialog-title").textContent=entry[0];document.getElementById("suite-dialog-copy").textContent=entry[1];const link=document.getElementById("suite-dialog-link");link.href=entry[2];link.textContent=entry[3];dialog.showModal()}));dialog.addEventListener("close",()=>trigger?.focus())})();
 window.KhaemenesClassToolsConfigV1={id:"prose-suite-entrance",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[{type:"link",label:"Write",href:"editingsuite_index.html"},{type:"link",label:"Resume",href:"editingsuite_index.html?resume=1"},{type:"link",label:"New",href:"editingsuite_index.html?new=1"},{type:"link",label:"Library",href:"editingsuite_index.html?library=1"},{type:"link",label:"Studio",href:"../writers-studio.html"},{type:"link",label:"Handwriting",href:"../Handwriting Lab/handwriting-lab.html"}]};
 </script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
