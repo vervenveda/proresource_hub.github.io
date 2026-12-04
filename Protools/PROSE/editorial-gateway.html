@@ -985,7 +985,7 @@
       line-height:1.5;
     }
 
-    .reveal{opacity:1;transform:none;transition:opacity .58s ease,transform .58s ease}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .58s ease,transform .58s ease}
     .reveal.visible{opacity:1;transform:none}
 
     @media(max-width:1020px){
@@ -1106,6 +1106,22 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <section class="welcome-section" aria-labelledby="welcomeTitle">
+      <div class="welcome-copy reveal">
+        <p class="kicker">Welcome to the writing room</p>
+        <h2 id="welcomeTitle">About Prose</h2>
+        <p>Create all of your personal and professional documents.  Prose is a free word processing tool.  Prose is a sovereign application, a place to create all of your personal and professional documents.</p>
+      </div>
+      <div class="prose-overview" aria-label="Workspace overview">
+        <div class="hero-metrics reveal">
+          <div class="metric"><strong>*</strong><span>Sovereign Editorial Suite</span></div>
+          <div class="metric"><strong id="editorialCount">*</strong><span>Connected Editorial Tools</span></div>
+          <div class="metric"><strong id="networkCount">*</strong><span>Verve N Veda Ecosystem</span></div>
+          <div class="metric"><strong>*</strong><span>Private Local Storage</span></div>
+        </div>
       </div>
     </section>
 
@@ -1616,8 +1632,8 @@
   $("drawerNav").addEventListener("click",event=>{if(event.target.closest("a"))closeMenu();});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("menuDrawer").classList.contains("open"))closeMenu();});
 
-  if($("editorialCount")) $("editorialCount").textContent=editorialDestinations.length;
-  if($("networkCount")) $("networkCount").textContent=networkRepositories.length;
+  $("editorialCount").textContent=editorialDestinations.length;
+  $("networkCount").textContent=networkRepositories.length;
 
   renderFeatured();
   renderEditorialCategories();
