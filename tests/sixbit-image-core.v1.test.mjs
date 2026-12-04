@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {decodeBase64,inspectRaster,sha256Hex,verifyBunLink} from "../Protools/shared/sixbit-image-core.v1.mjs";
+const base64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
+const bytes=decodeBase64(base64);
+assert.equal(await sha256Hex(new Uint8Array()),"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+assert.equal(await sha256Hex(Uint8Array.of(97,98,99)),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+const payload={schema:"sixbit-bunlink",schemaVersion:4,hasPrefix:false,base64,outputMime:"image/png",outputBytes:bytes.length,width:1,height:1,sha256:"6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec"};
+assert.equal((await verifyBunLink(payload)).integrityVerified,true);
+assert.equal((await verifyBunLink({...payload,hasPrefix:true,base64:"data:image/png;base64,"+base64})).integrityVerified,true);
+for(const patch of [{sha256:"0".repeat(64)},{sha256:""},{outputBytes:1},{outputMime:"image/jpeg"},{width:2},{schemaVersion:3},{base64:"!!=="},{hasPrefix:true}])await assert.rejects(()=>verifyBunLink({...payload,...patch}));
+assert.throws(()=>decodeBase64("AB=="));
+assert.throws(()=>inspectRaster(Uint8Array.of(1,2,3)));
+await assert.rejects(()=>verifyBunLink(payload,{maxBytes:10,maxPixels:20,maxDimension:20}));
+const large=bytes.slice();new DataView(large.buffer).setUint32(16,100000);assert.throws(()=>inspectRaster(large));
+console.log("SixBit shared core: 16 assertions passed");
