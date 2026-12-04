@@ -1,0 +1,3 @@
+# PDF acquisition staging correction
+
+Run 47400061184 / job 145275775205 reached cpSync after npm metadata, package SHA-512, archive path/type checks and extraction. Failed ERR_FS_CP_EEXIST because mkdtempSync created the destination before cpSync with force:false/errorOnExist:true. Copy each top-level source entry into the fresh staging directory instead. Existing no-overwrite policy, manifest verification and cleanup remain unchanged. Syntax checked; actual CI rerun pending. No vendor files installed or editor changes. PR 47 reported open at verification; correction applied to existing PR branch.

@@ -1,0 +1,47 @@
+name: PROSE PDF engine acquisition proof
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/prose-pdf-engine-acquisition.yml'
+      - 'scripts/acquire-prose-pdfjs.mjs'
+      - 'scripts/verify-prose-pdfjs.mjs'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Acquire pinned distribution
+        run: |
+          node --check scripts/acquire-prose-pdfjs.mjs
+          node --check scripts/verify-prose-pdfjs.mjs
+          node scripts/acquire-prose-pdfjs.mjs
+          node scripts/verify-prose-pdfjs.mjs
+      - name: Verify tampering is rejected
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=Protools/shared/vendor/pdfjs/6.5.438/LICENSE
+          cp "$asset" "$RUNNER_TEMP/prose-pdfjs-license-original"
+          printf '\nverification test\n' >> "$asset"
+          if node scripts/verify-prose-pdfjs.mjs; then
+            echo 'ERROR: verifier accepted modified asset'
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/prose-pdfjs-license-original" "$asset"
+          node scripts/verify-prose-pdfjs.mjs
+      - name: Preserve acquisition proof for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: prose-pdfjs-6.5.438-verified-candidate
+          path: Protools/shared/vendor/pdfjs/6.5.438/
+          if-no-files-found: error
+          retention-days: 7
