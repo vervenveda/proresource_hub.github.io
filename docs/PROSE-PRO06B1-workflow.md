@@ -1,0 +1,3 @@
+# PROSE-PRO06B.1 — Local DOCX import
+
+Preview only. Bounded ZIP main document part reader (4 MB XML), CRC32, local decompression, XML declaration rejection, sanitized basic text, headings, emphasis, alignment and simple tables. Explicit formatting-loss warning. Google Docs downloaded as DOCX use same import route. No native DOCX export, PDF, legacy DOC, images, lists, revisions, advanced formatting or direct Drive connection yet. Mocked assembly, syntax and CRC vector passed; real browser fixtures, malformed ZIP tests, persistence and compatibility remain pending. Existing same-origin privacy audit outstanding; synthetic documents only. Production unchanged.
