@@ -1,0 +1,3 @@
+# PROSE-UX01B — Clean paper workspace candidate
+
+PR #11 merge verified. Separate editingsuite_preview.html loads the unchanged canonical core and existing template patches, then applies screen-only presentation overrides. Preview storage namespace prose_preview_v1_/v2_ isolates synthetic writing from production documents; do not use for important work. No production core, gateway or loader changes. Mocked loader assembly and JS compilation passed, all original IDs and 15 panels retained. Existing paper themes and print rules are preserved by screen-only styling. Visual, responsive, focus, menu and browser functional regression remains pending. No remote scripts or translator added. Promotion requires visual approval and storage-safe cutover.
