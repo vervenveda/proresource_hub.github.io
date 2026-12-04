@@ -1059,6 +1059,23 @@
 @media(max-width:760px){.network-grid,.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .eyebrow,#main .hero .eyebrow{font-size:clamp(22px,5vw,33px)}.hero .hero-title{font-size:clamp(44px,12vw,66px)}.secondary-actions{grid-template-columns:1fr}.hero{min-height:0}.hero-inner{padding:66px 0}}
 @media(max-width:440px){.pillar-grid,.network-grid{grid-template-columns:1fr}}
 </style>
+<style id="prose-unified-directory-style">
+.prose-directory-accordion{border:1px solid #292e2a;border-radius:7px;overflow:hidden;background:#faf8f0}
+.prose-directory-accordion>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:#292e2a;color:#faf8f0;padding:18px 24px;font-size:24px;font-weight:400;list-style:none}
+.prose-directory-accordion>summary::-webkit-details-marker{display:none}
+.prose-directory-accordion>summary::after{content:"+";font-size:24px}
+.prose-directory-accordion[open]>summary::after{content:"−"}
+.prose-directory-body{padding:24px}
+#editorialDirectory .network-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#editorialDirectory .repo-card{border-radius:7px;background:#faf8f0;min-width:0;display:flex;flex-direction:column}
+#editorialDirectory .repo-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px}
+#editorialDirectory .repo-actions a.site-action{background:#292e2a;color:#faf8f0;border:1px solid #292e2a;border-radius:7px;padding:8px 12px;font-size:16px;font-weight:400;text-decoration:none;text-align:center;flex:1}
+#editorialDirectory .repo-actions a.site-action:hover{background:#e8dfca;color:#292e2a}
+#editorialDirectory .repo-card :is(p,.repo-name,.repo-category){font-size:16px;overflow-wrap:anywhere}
+#editorialDirectory .chip{font-size:16px;border-radius:7px}
+@media(max-width:1000px){#editorialDirectory .network-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#editorialDirectory .network-grid{grid-template-columns:1fr}.prose-directory-body{padding:12px}}
+</style>
 </head>
 <body data-vnv-header-title="PROSE™" data-vnv-header-icon="V" data-vnv-header-home="https://vervenveda.com/">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -1139,17 +1156,17 @@
             <div><h3>Draft & Edit</h3><p>Enter the protected editorial suite for drafting, formatting, outlining, revising, versioning, and exporting.</p></div>
             <span class="pillar-open">Enter <span aria-hidden="true">→</span></span>
           </a>
-          <a class="pillar-card reveal" style="--accent:#36586f" href="#editorialDirectory">
+          <a class="pillar-card reveal" style="--accent:#36586f" data-directory-category="Research" href="#editorialDirectory">
             <span class="pillar-number">02 · RESEARCH</span>
             <div><h3>Context & Evidence</h3><p>Connect claims and ideas to sources, archives, education, history, verification, and transparent research tools.</p></div>
             <span class="pillar-open">Research <span aria-hidden="true">↓</span></span>
           </a>
-          <a class="pillar-card reveal" style="--accent:#a46d7f" href="#editorialDirectory">
+          <a class="pillar-card reveal" style="--accent:#a46d7f" data-directory-category="Inspiration" href="#editorialDirectory">
             <span class="pillar-number">03 · INSPIRE</span>
             <div><h3>Art & Reflection</h3><p>Find visual, musical, emotional, and creative spaces that can deepen language and restore momentum.</p></div>
             <span class="pillar-open">Inspiration <span aria-hidden="true">↓</span></span>
           </a>
-          <a class="pillar-card reveal" style="--accent:#b48b45" href="#editorialDirectory">
+          <a class="pillar-card reveal" style="--accent:#b48b45" data-directory-category="Publish &amp; Preserve" href="#editorialDirectory">
             <span class="pillar-number">04 · PRESERVE</span>
             <div><h3>Publish & Protect</h3><p>Prepare media, organize assets, share finished work, and preserve complete writing projects in local archives.</p></div>
             <span class="pillar-open">Publishing Tools <span aria-hidden="true">↓</span></span>
@@ -1158,47 +1175,20 @@
       </div>
     </section>
 
-    <section class="section directory-section" id="editorialDirectory" aria-labelledby="directoryTitle">
+    <section class="section network-section" id="network" aria-label="Editorial and ecosystem directory">
       <div class="section-inner">
-        <div class="section-heading reveal">
-          <p class="kicker">Connected editorial ecosystem</p>
-          <h2 id="directoryTitle">Every supporting destination</h2>
-          <p class="section-intro">Search by task or filter the directory by writing, research, inspiration, or publishing. The suite remains first and most prominent.</p>
-        </div>
-
-        <div class="directory-tools reveal">
-          <label class="search-box" for="directorySearch">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-            <input id="directorySearch" type="search" placeholder="Search writing, research, inspiration, publishing…" autocomplete="off">
-          </label>
-          <p class="result-count" id="editorialResultCount" aria-live="polite"></p>
-        </div>
-
-        <div class="category-strip reveal" id="editorialCategoryStrip" aria-label="Filter editorial destinations"></div>
-        <div class="directory-grid" id="directoryCards"></div>
-        <div class="empty-state" id="editorialEmpty">No editorial destination matches that search.</div>
-      </div>
-    </section>
-
-    <section class="section network-section" id="network" aria-labelledby="networkTitle">
-      <div class="section-inner">
-        <div class="section-heading reveal">
-          <p class="kicker">Complete connected network</p>
-          <h2 id="networkTitle">All Verve N Veda repositories</h2>
-          <p class="section-intro">The complete current repository network remains searchable here, with public sites and repository records presented together in one calm reference directory.</p>
-        </div>
-
-        <div class="directory-tools reveal">
-          <label class="search-box" for="networkSearch">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-            <input id="networkSearch" type="search" placeholder="Search education, art, research, civic, health, weather…" autocomplete="off">
-          </label>
-          <p class="result-count" id="networkResultCount" aria-live="polite"></p>
-        </div>
-
-        <div class="category-strip reveal" id="networkCategoryStrip" aria-label="Filter repository network"></div>
-        <div class="network-grid" id="networkGrid"></div>
-        <div class="empty-state" id="networkEmpty">No repository matches that search.</div>
+        <details id="editorialDirectory" class="prose-directory-accordion">
+          <summary>Editorial &amp; Ecosystem Directory</summary>
+          <div class="prose-directory-body">
+            <div class="directory-tools">
+              <label class="search-box" for="directorySearch"><input id="directorySearch" type="search" placeholder="Search all editorial tools and repositories…" autocomplete="off"></label>
+              <p class="result-count" id="editorialResultCount" aria-live="polite"></p>
+            </div>
+            <div class="category-strip" id="editorialCategoryStrip" aria-label="Filter directory"></div>
+            <div class="network-grid" id="directoryCards"></div>
+            <div class="empty-state" id="editorialEmpty">No destination matches that search.</div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1289,7 +1279,6 @@
   };
 
   let editorialCategory="all";
-  let networkCategory="All";
   let drawerCategory="All";
   let lastFocusedElement=null;
   let revealObserver;
@@ -1298,92 +1287,44 @@
     return /^https?:\/\//i.test(href);
   }
 
+  const canonicalDirectoryUrl=value=>{
+    if(!value)return "";
+    const u=new URL(value,location.href);
+    let p=u.pathname.replace(/\/index\.html$/i,"/").replace(/\/$/,"").toLowerCase();
+    if(u.hostname==="vervenveda.github.io"||u.hostname==="vervenveda.com")return "vnv:"+p+u.search;
+    return u.origin+p+u.search;
+  };
+  const unifiedDirectory=(()=>{
+    const rows=editorialDestinations.map(item=>({title:item.title,description:item.description,subtitle:item.subtitle,icon:item.icon,site:item.href,repository:"",groups:[item.category==="all"?"Core Network":editorialLabels[item.category]]}));
+    for(const item of networkRepositories){
+      const key=canonicalDirectoryUrl(item.site);
+      const existing=key&&rows.find(row=>canonicalDirectoryUrl(row.site)===key);
+      if(existing){existing.repository=item.repository;existing.groups=[...new Set([...existing.groups,item.category])];existing.repo=item.repo;continue;}
+      rows.push({title:item.title,description:item.description,subtitle:item.repo,icon:item.mark,site:item.site,repository:item.repository,repo:item.repo,groups:[item.category]});
+    }
+    return rows;
+  })();
   function renderEditorialCategories(){
-    const categories=["all","write","research","inspire","publish"];
+    const categories=["All",...new Set(unifiedDirectory.flatMap(item=>item.groups))];
     $("editorialCategoryStrip").innerHTML=categories.map(category=>`
-      <button class="chip${category===editorialCategory?" active":""}" type="button" data-editorial-category="${category}">
-        ${escapeHtml(editorialLabels[category])}
-      </button>
+      <button class="chip${(editorialCategory===category||(editorialCategory==="all"&&category==="All"))?" active":""}" type="button" data-editorial-category="${escapeHtml(category)}">${escapeHtml(category)}</button>
     `).join("");
   }
-
   function renderEditorial(){
     const query=$("directorySearch").value.trim().toLowerCase();
-    const visible=editorialDestinations.filter(item=>{
-      const categoryOK=editorialCategory==="all"||item.category===editorialCategory||item.category==="all";
-      const haystack=`${item.title} ${item.subtitle} ${item.description} ${item.category}`.toLowerCase();
-      return categoryOK&&(!query||haystack.includes(query));
-    });
-
-    $("editorialResultCount").textContent=`${visible.length} of ${editorialDestinations.length} destinations`;
+    const visible=unifiedDirectory.filter(item=>(editorialCategory==="all"||editorialCategory==="All"||item.groups.includes(editorialCategory))&&(!query||[item.title,item.description,item.subtitle,item.repo,...item.groups].join(" ").toLowerCase().includes(query)));
+    $("editorialResultCount").textContent=visible.length+" of "+unifiedDirectory.length+" destinations";
     $("editorialEmpty").style.display=visible.length?"none":"block";
     $("directoryCards").innerHTML=visible.map(item=>`
-      <article class="directory-card reveal" style="--accent:${escapeHtml(item.accent||categoryAccents[item.category]||"#b48b45")}">
-        <div>
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">${escapeHtml(item.icon)}</span>
-            <span class="card-category">${escapeHtml(editorialLabels[item.category]||"Network")}</span>
-          </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <small>${escapeHtml(item.subtitle)}</small>
-          <p>${escapeHtml(item.description)}</p>
-        </div>
-        <a class="button button-secondary" href="${escapeHtml(item.href)}"${isExternal(item.href)?' target="_blank" rel="noopener noreferrer"':""}>Open Destination ${isExternal(item.href)?"↗":"→"}</a>
-      </article>
-    `).join("");
-    observeReveals();
+      <article class="repo-card">
+        <div class="repo-top"><span class="repo-mark" aria-hidden="true">${escapeHtml(item.icon||"V")}</span><span class="repo-category">${escapeHtml(item.groups.join(" · "))}</span></div>
+        <h3>${escapeHtml(item.title)}</h3><div class="repo-name">${escapeHtml(item.subtitle||"")}</div><p>${escapeHtml(item.description)}</p>
+        <div class="repo-actions">${item.site?`<a class="site-action" href="${escapeHtml(item.site)}"${isExternal(item.site)?' target="_blank" rel="noopener noreferrer"':""}>Open Site</a>`:""}${item.repository?`<a class="site-action" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener noreferrer">Repository</a>`:""}</div>
+      </article>`).join("");
   }
-
-  function networkCategories(){
-    return ["All",...new Set(networkRepositories.map(item=>item.category))];
-  }
-
+  function networkCategories(){return ["All",...new Set(networkRepositories.map(item=>item.category))];}
   function renderNetworkCategories(){
-    $("networkCategoryStrip").innerHTML=networkCategories().map(category=>`
-      <button class="chip${category===networkCategory?" active":""}" type="button" data-network-category="${escapeHtml(category)}">
-        ${escapeHtml(category)}
-      </button>
-    `).join("");
-
-    $("drawerTabs").innerHTML=networkCategories().map(category=>`
-      <button class="drawer-tab${category===drawerCategory?" active":""}" type="button" data-drawer-category="${escapeHtml(category)}">
-        ${escapeHtml(category)}
-      </button>
-    `).join("");
-  }
-
-  function renderNetwork(){
-    const query=$("networkSearch").value.trim().toLowerCase();
-    const visible=networkRepositories.filter(item=>{
-      const categoryOK=networkCategory==="All"||item.category===networkCategory;
-      const haystack=`${item.title} ${item.repo} ${item.category} ${item.description}`.toLowerCase();
-      return categoryOK&&(!query||haystack.includes(query));
-    });
-
-    $("networkResultCount").textContent=`${visible.length} of ${networkRepositories.length} repositories`;
-    $("networkEmpty").style.display=visible.length?"none":"block";
-    $("networkGrid").innerHTML=visible.map(item=>{
-      const accent=categoryAccents[item.category]||"#b48b45";
-      const siteAction=item.site
-        ? `<a class="site-action" href="${escapeHtml(item.site)}" target="_blank" rel="noopener noreferrer">Open Site ↗</a>`
-        : "";
-      return `
-        <article class="repo-card reveal" style="--accent:${accent}">
-          <div class="repo-top">
-            <span class="repo-mark" aria-hidden="true">${escapeHtml(item.mark)}</span>
-            <span class="repo-category">${escapeHtml(item.category)}</span>
-          </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <div class="repo-name">${escapeHtml(item.repo)}</div>
-          <p>${escapeHtml(item.description)}</p>
-          <div class="repo-actions">
-            ${siteAction}
-            <a href="${escapeHtml(item.repository)}" target="_blank" rel="noopener noreferrer">${item.site?"Repository ↗":"Open Repository ↗"}</a>
-          </div>
-        </article>
-      `;
-    }).join("");
-    observeReveals();
+    $("drawerTabs").innerHTML=networkCategories().map(category=>`<button class="drawer-tab${category===drawerCategory?" active":""}" type="button" data-drawer-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
   }
 
   function renderFuture(){
@@ -1493,16 +1434,18 @@
   });
 
   $("directorySearch").addEventListener("input",renderEditorial);
+  function openDirectoryForLink(link){
+    if(!link)return;
+    const url=new URL(link.href,location.href);
+    if(url.pathname!==location.pathname||!["#editorialDirectory","#network"].includes(url.hash))return;
+    $("editorialDirectory").open=true;
+    const category=link.dataset.directoryCategory;
+    if(category){editorialCategory=category;$("directorySearch").value="";renderEditorialCategories();renderEditorial();}
+  }
+  document.addEventListener("click",event=>openDirectoryForLink(event.target.closest("a")),true);
+  window.addEventListener("hashchange",()=>{if(["#editorialDirectory","#network"].includes(location.hash))$("editorialDirectory").open=true;});
+  if(["#editorialDirectory","#network"].includes(location.hash))$("editorialDirectory").open=true;
 
-  $("networkCategoryStrip").addEventListener("click",event=>{
-    const button=event.target.closest("[data-network-category]");
-    if(!button)return;
-    networkCategory=button.dataset.networkCategory;
-    renderNetworkCategories();
-    renderNetwork();
-  });
-
-  $("networkSearch").addEventListener("input",renderNetwork);
 
   $("drawerTabs").addEventListener("click",event=>{
     const button=event.target.closest("[data-drawer-category]");
@@ -1525,7 +1468,6 @@
   renderEditorialCategories();
   renderEditorial();
   renderNetworkCategories();
-  renderNetwork();
   renderFuture();
   renderDrawer();
   observeReveals();
@@ -1534,7 +1476,7 @@
 
 <dialog id="prose-feature-dialog"><h2 id="prose-feature-title"></h2><p id="prose-feature-copy"></p><a class="button" id="prose-feature-link">Open tool</a><form method="dialog"><button class="button">Close</button></form></dialog>
 <script>
-(()=>{const d=document.getElementById("prose-feature-dialog");let trigger;d.setAttribute("aria-labelledby","prose-feature-title");document.querySelectorAll(".pillar-card").forEach(a=>a.addEventListener("click",e=>{if(!d.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;document.getElementById("prose-feature-title").textContent=a.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=a.querySelector("p").textContent;const link=document.getElementById("prose-feature-link");link.href=a.href;link.onclick=()=>d.close();d.showModal()}));d.addEventListener("close",()=>trigger?.focus());})();
+(()=>{const d=document.getElementById("prose-feature-dialog");let trigger;d.setAttribute("aria-labelledby","prose-feature-title");document.querySelectorAll(".pillar-card").forEach(a=>a.addEventListener("click",e=>{if(!d.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;document.getElementById("prose-feature-title").textContent=a.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=a.querySelector("p").textContent;const link=document.getElementById("prose-feature-link");link.href=a.href;link.dataset.directoryCategory=a.dataset.directoryCategory||"";link.onclick=()=>d.close();d.showModal()}));d.addEventListener("close",()=>trigger?.focus());})();
 window.KhaemenesClassToolsConfigV1={id:"prose-gateway",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[
 {type:"link",label:"Write",href:"Editorial Suite/editingsuite_index.html"},
 {type:"link",label:"Resume",href:"Editorial Suite/editingsuite_index.html?resume=1"},
