@@ -1158,44 +1158,6 @@
       </div>
     </section>
 
-    <section class="section spotlight-section" aria-labelledby="spotlightTitle">
-      <div class="section-inner">
-        <div class="section-heading reveal">
-          <p class="kicker">The central writing room</p>
-          <h2 id="spotlightTitle">Prose Editing Suite</h2>
-          <p class="section-intro">PROSE Editorial Suite is where writing begins and develops.</p>
-        </div>
-
-        <div class="spotlight-grid">
-          <article class="spotlight-primary reveal">
-            <p class="kicker">Primary destination</p>
-            <h3>Enter the PROSE Suite</h3>
-            <p>Open the full sovereign editor for drafting, formatting, reviewing, outlining, version recovery, illustration planning, private document storage, and export.</p>
-            <a class="button" href="Editorial Suite/editingsuite_index.html">Enter <span aria-hidden="true">→</span></a>
-          </article>
-
-          <aside class="spotlight-secondary reveal" data-private data-i18n-ignore data-vnv-no-dictionary aria-label="Local PROSE workspace status">
-            <p class="kicker">This browser</p>
-            <div class="workspace-status">
-              <div class="status-item"><span class="status-label">Writing room</span><div><strong id="draftHeading">Checking…</strong><span id="draftDescription">Looking for a protected local document.</span></div></div>
-              <div class="status-item"><span class="status-label">Current draft</span><div><strong id="draftStatus">Checking</strong><span>Local browser document status.</span></div></div>
-              <div class="status-item"><span class="status-label">Library</span><div><strong id="libraryStatus">Checking</strong><span>Documents stored in this browser profile.</span></div></div>
-              <div class="status-item"><span class="status-label">Storage</span><div><strong id="storageStatus">Checking</strong><span>Local-first workspace availability.</span></div></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="search-intro-section" aria-labelledby="searchIntroTitle">
-      <div class="search-intro-inner reveal">
-        <p class="kicker">Looking for a companion tool?</p>
-        <h2 id="searchIntroTitle">Search the editorial ecosystem.</h2>
-        <p>The complete directory connects PROSE to research, education, art, music, media, publishing, and preservation without obscuring the suite’s primary purpose.</p>
-        <button class="search-launch" id="searchLaunch" type="button"><strong>Open editorial directory</strong><span>Research, art, music, media, archives… ↓</span></button>
-      </div>
-    </section>
-
     <section class="section featured-section" id="featured" aria-labelledby="featuredTitle">
       <div class="section-inner">
         <div class="section-heading reveal">
@@ -1492,33 +1454,6 @@
       `).join("")||'<div class="empty-state" style="display:block">No repository matches that search.</div>';
   }
 
-  function checkWorkspace(){
-    let draft=null;
-    let docs={};
-
-    try{draft=JSON.parse(localStorage.getItem("prose_suite_v1_doc")||"null");}catch{}
-    try{docs=JSON.parse(localStorage.getItem("prose_suite_v1_docs")||"{}")||{};}catch{}
-
-    const count=Object.keys(docs).length;
-    $("libraryStatus").textContent=count?String(count):"Empty";
-    $("storageStatus").textContent=typeof localStorage!=="undefined"?"Local ready":"Memory only";
-
-    if(draft&&draft.content!==undefined){
-      const title=draft.title||"Untitled Document";
-      const saved=draft.updatedAt?new Date(draft.updatedAt):null;
-      const valid=saved&&!Number.isNaN(saved.getTime());
-      $("draftStatus").textContent="Available";
-      $("draftHeading").textContent="Your protected writing room is ready.";
-      $("draftDescription").textContent=valid
-        ? `“${title}” was last protected ${saved.toLocaleString()}.`
-        : `“${title}” is available to resume in this browser.`;
-    }else{
-      $("draftStatus").textContent="No draft";
-      $("draftHeading").textContent="The writing room is ready.";
-      $("draftDescription").textContent="No protected local document was found in this browser profile.";
-    }
-  }
-
   function openMenu(){
     lastFocusedElement=document.activeElement;
     $("menuDrawer").classList.add("open");
@@ -1582,11 +1517,6 @@
     else console.info(`PROSE gateway audit passed: ${editorialDestinations.length} editorial destinations and ${networkRepositories.length} repositories.`);
   }
 
-  $("searchLaunch").addEventListener("click",()=>{
-    $("editorialDirectory").scrollIntoView({behavior:"smooth",block:"start"});
-    setTimeout(()=>$("directorySearch").focus(),500);
-  });
-
   $("editorialCategoryStrip").addEventListener("click",event=>{
     const button=event.target.closest("[data-editorial-category]");
     if(!button)return;
@@ -1642,7 +1572,6 @@
   renderNetwork();
   renderFuture();
   renderDrawer();
-  checkWorkspace();
   observeReveals();
   audit();
   </script>
