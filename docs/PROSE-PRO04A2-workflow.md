@@ -1,0 +1,3 @@
+# PROSE-PRO04A.2 — Table editing and branch reconciliation
+
+PR31 merged into its stacked base after PR30 reached main; table code absent from main. Verified preview prefix/suffix against preserved PR31 head; recovered insertion code and log. Add row/column insertion and confirmed deletion, cell alignment, background and border style/color in existing Insert accordion. Rectangular nonnested tables only; preserve 1–20 rows, 1–10 columns, no merged cells. Header row retained; row insertion from header creates body row below it. Direct DOM edits do not have certified undo; browser persistence, export, selection and sanitizer integration tests pending. Mocked assembly and syntax passed; production unchanged. Merge this PR directly into main.
