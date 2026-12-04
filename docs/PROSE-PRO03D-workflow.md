@@ -1,0 +1,3 @@
+# PROSE-PRO03D — Native color pickers
+
+Preview only. Three native HTML color inputs with synchronized six-digit hex fields and explicit Apply buttons inside the collapsed Color group. Reuse protected selection commands and existing custom paper theme/autosave. Existing prompt controls retained but hidden on screen. No third-party service or new storage schema. Mocked assembly, inline syntax and hex validation passed; six groups and 15 panels preserved. Browser picker behavior, selection retention, document save/reload and exports pending. Tab-stop semantic rendering remains outstanding; this increment does not resolve it. Production unchanged.
