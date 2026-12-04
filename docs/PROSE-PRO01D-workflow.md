@@ -1,0 +1,3 @@
+# PROSE-PRO01D — Sidebar editorial dialogs
+
+Preview only. All 15 existing editorial panels already have sidebar launchers. Retire the redundant horizontal panel navigation and bottom accordion; keep the original panel DOM and handlers in one native dialog, opened by existing activatePanel routes (including quick command and deep links). Native Escape/Close behavior; sidebar accordion groups remain closed initially. All original IDs and panels preserved; mocked assembly and inline syntax passed. Browser focus restoration, selection-dependent tools, dialog scrolling, print, fullscreen, and layout require verification. No production or storage changes; use synthetic documents only pending privacy audit.
