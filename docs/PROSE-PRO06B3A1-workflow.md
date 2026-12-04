@@ -1,0 +1,3 @@
+# PROSE-PRO06B.3A.1 — Print typography calibration
+
+Owner comparison at Apple Pages 125% shows prior typography correction overshot. Remove screen measurement clone. Use document export defaults: Georgia 12 pt body, 22/18/14 pt headings, 1.15 line spacing, 6 pt after, 12 pt before headings. Explicit supported inline pt/px sizes and spacing override defaults; inherited supported styles retained. Relative font sizes, original imported Word style definitions, exact page geometry, CSS margin collapse and nested formatting fidelity remain outstanding. Mocked assembly, inline compilation and four metric cases passed. Live Pages comparison pending. No workspace, storage or production changes.
