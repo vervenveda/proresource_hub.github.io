@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {decodeBase64} from "../Protools/shared/sixbit-image-core.v1.mjs";
+import {checkProseRaster,checkProseImageBudget} from "../Protools/shared/sixbit-prose-image-adapter.v1.mjs";
+const png=decodeBase64("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=");
+assert.equal(checkProseRaster(png,"image/png").width,1);
+assert.equal(checkProseRaster(png,"").mime,"image/png");
+assert.throws(()=>checkProseRaster(png,"image/jpeg"));
+assert.throws(()=>checkProseRaster(Uint8Array.of(71,73,70,56,57,97,1,0,1,0,0,0,0),"image/gif"));
+assert.equal(checkProseImageBudget(100,10,20,40,50),160);
+assert.throws(()=>checkProseImageBudget(100,10,20,2000000,2000000));
+assert.throws(()=>checkProseImageBudget(100,70,70,0,0));
+console.log("SixBit PROSE adapter: 7 assertions passed");
