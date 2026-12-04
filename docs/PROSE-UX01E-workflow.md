@@ -1,0 +1,3 @@
+# PROSE-UX01E — Contained cream workspace
+
+Preview only. Warm-neutral light cream palette; centered 1320px workspace; compact title and controls; canvas capped at 520px with internal scroll; bottom-anchored status footer on desktop, normal flow on small screens; utility panel scroll region. Default parchment theme neutralized while white/night/custom options remain intact. All 15 panels, preview storage and existing canonical shell retained. Mocked assembly and script compilation passed. Actual viewport containment, browser layout, footer clearance, toolbar interaction and print testing pending; no production cutover. Existing same-origin privacy limitation remains.
