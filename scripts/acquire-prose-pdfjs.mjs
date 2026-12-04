@@ -30,7 +30,9 @@ try{
   stage=mkdtempSync(join(resolve("Protools/shared/vendor/pdfjs"),".staging-"));
   // Preserve the complete distribution including license/notice and all lazy assets.
   list(source);
-  cpSync(source,stage,{recursive:true,errorOnExist:true,force:false});
+  for(const entry of readdirSync(source)){
+    cpSync(join(source,entry),join(stage,entry),{recursive:true,errorOnExist:true,force:false});
+  }
   for(const p of ["LICENSE","package.json","legacy/build/pdf.mjs","legacy/build/pdf.worker.mjs","cmaps","standard_fonts","wasm"])if(!existsSync(join(stage,p)))throw Error("Missing required distribution component: "+p);
   const files=list(stage).map(p=>({path:relative(stage,p).split("\\").join("/"),bytes:statSync(p).size,sha256:hash(readFileSync(p))}));
   writeFileSync(join(stage,"prose-integrity-manifest.json"),JSON.stringify({name:pkg.name,version,license:pkg.license,registryIntegrity:meta.dist.integrity,files},null,2)+"\n",{flag:"wx"});
