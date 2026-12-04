@@ -1,0 +1,3 @@
+# PROSE-PRO03C.2 — Semantic tab rendering
+
+Preview only. New tab tokens preserve a literal tab character in a noneditable span with a bounded computed width; no empty spacer text. Next custom stop uses CSS-inch coordinates, with half-inch fallback. Reflow on input, resize, layout changes and load. Ordinary LTR text only; tables/code/RTL insertion excluded. Existing literal tabs are not migrated. Sanitizer validates width and reconstructs token text. HTML export carries token CSS; print and external reflow fidelity are not certified. Mocked assembly, syntax and next-stop arithmetic passed. Browser selection, undo, wrapping, save/restore, export and privacy tests pending. Production unchanged.
