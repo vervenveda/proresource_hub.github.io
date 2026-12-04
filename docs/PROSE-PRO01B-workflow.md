@@ -1,0 +1,3 @@
+# PROSE-PRO01B — Professional ribbon
+
+Preview only. Reorganize existing controls before core initialization into six groups: Font, History, Text, Paragraph, Color, Insert. Preserve original IDs and command attributes, native selectors, protected image/link insertion, selection handling and autosave. No new formatting commands or storage schema changes. Mocked assembly, inline JS compilation, command parity, original ID preservation and 15-panel count passed. Browser selection, wrapping, print and viewport behavior pending. Existing privacy limitations remain; synthetic documents only. Next PRO02A numerical sizing and font expansion; PRO02B advanced paragraph/text formatting. Production unchanged.
