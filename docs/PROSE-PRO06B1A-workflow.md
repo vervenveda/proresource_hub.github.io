@@ -1,0 +1,3 @@
+# PROSE-PRO06B.1A — Document load regression
+
+Owner browser reached DOCX confirmation then reported Cannot set properties of null (setting textContent). Assembled preview places prose-layout-print in document head, while $ is scoped to prose-app. renderPageLayout runs during applyDoc even with null layout. Correct lookup to document.getElementById without broadening other selectors. Mocked assembly, inline compilation and extracted renderPageLayout regression with null and configured layout passed. Actual DOCX browser retry and document library restoration still pending. No production or storage changes. Use synthetic documents until privacy certification.
