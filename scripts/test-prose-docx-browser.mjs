@@ -51,6 +51,17 @@ try{
   if(image){await page.waitForFunction(()=>{const i=document.querySelector("#prose-editor img");return i?.complete&&i.naturalWidth===2&&i.naturalHeight===2;});assert.equal(await page.locator("#prose-editor img").getAttribute("src"),"data:image/png;base64,"+png.toString("base64"));}
   else assert.equal(await page.locator("#prose-editor img").count(),0);
  }
+ const accept=await input.getAttribute("accept");assert(!accept.includes(".pdf"));assert(accept.includes(".html")&&accept.includes(".docx")&&accept.includes(".txt"));
+ await input.setInputFiles({name:"Synthetic-text.txt",mimeType:"text/html",buffer:Buffer.from("<b>Literal marker</b>")});
+ await page.waitForFunction(()=>document.querySelector("#prose-title").value==="Synthetic-text");
+ assert.equal(await page.locator("#prose-editor b").count(),0);assert.match(await page.locator("#prose-editor").textContent(),/<b>Literal marker<\/b>/);
+ await input.setInputFiles({name:"Synthetic-html.html",mimeType:"text/plain",buffer:Buffer.from("<h1>HTML heading</h1><p><strong>HTML emphasis</strong></p>")});
+ await page.waitForFunction(()=>document.querySelector("#prose-title").value==="Synthetic-html");
+ assert.equal(await page.locator("#prose-editor h1").textContent(),"HTML heading");assert.equal(await page.locator("#prose-editor strong").textContent(),"HTML emphasis");
+ const protectedBefore=await page.evaluate(()=>localStorage.getItem("prose_suite_v1_doc"));
+ await input.setInputFiles({name:"Disabled.pdf",mimeType:"application/pdf",buffer:Buffer.from("%PDF-1.4")});
+ for(let i=0;i<100&&!alerts.length;i++)await page.waitForTimeout(50);
+ assert.match(alerts.shift()||"",/PDF import is not yet available/);assert.equal(await page.evaluate(()=>localStorage.getItem("prose_suite_v1_doc")),protectedBefore);
  await importFile("Synthetic-text.docx",docx({method:8}));await content(false);
  await importFile("Synthetic-media.docx",docx({image:true,method:8}));await content(true);
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem("prose_suite_v1_doc")||"null")?.title==="Synthetic-media");
