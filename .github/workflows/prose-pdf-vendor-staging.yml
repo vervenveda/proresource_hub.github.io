@@ -1,0 +1,32 @@
+name: PROSE PDF vendor staging
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Acquire or verify installed distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=Protools/shared/vendor/pdfjs/6.5.438
+          if [ ! -d "$root" ]; then node scripts/acquire-prose-pdfjs.mjs; fi
+          node scripts/verify-prose-pdfjs.mjs
+          node scripts/verify-prose-pdfjs-receipt.mjs
+      - name: Preserve verified distribution
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prose-pdfjs-6.5.438-installation-candidate
+          path: Protools/shared/vendor/pdfjs/6.5.438/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
