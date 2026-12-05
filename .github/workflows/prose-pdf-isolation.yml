@@ -32,5 +32,7 @@ jobs:
         run: node scripts/test-prose-pdf-protocol.mjs
       - name: Resource lifecycle regression
         run: node scripts/test-prose-pdf-limits.mjs
+      - name: Invalid PDF fixture regression
+        run: node scripts/test-prose-pdf-invalid.mjs
       - name: Synthetic isolation proof
         run: node scripts/test-prose-pdf-isolation.mjs
