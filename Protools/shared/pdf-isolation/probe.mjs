@@ -1,0 +1,1 @@
+try{await fetch("/blocked-probe");postMessage(false);}catch{postMessage(true);}
