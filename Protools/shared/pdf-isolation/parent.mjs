@@ -21,13 +21,13 @@ window.addEventListener("message",event=>{
  if(!result)return;
  clearTimeout(pending.timer);pending=null;
  status.dataset.result=JSON.stringify(result);
- status.textContent=result.type==="result"?"PASS":result.code;
+ status.textContent=["result","text"].includes(result.type)?"PASS":result.code;
 });
 document.querySelector("#inspect").addEventListener("click",()=>{
  if(started)return;started=true;
- const request={version:VERSION,type:"inspect",requestId:id(),documentId:id(),bytes:testFixture(document.querySelector("#pages").value).buffer};
+ const request={version:VERSION,type:document.querySelector("#pages").value.startsWith("extract-")?"extract":"inspect",requestId:id(),documentId:id(),bytes:testFixture(document.querySelector("#pages").value).buffer};
  if(!validateRequest(request)){status.textContent="INVALID_PDF";return;}
- pending={requestId:request.requestId,documentId:request.documentId,timer:setTimeout(()=>cancel("TIMEOUT"),PARENT_MS)};
+ pending={type:request.type,requestId:request.requestId,documentId:request.documentId,timer:setTimeout(()=>cancel("TIMEOUT"),PARENT_MS)};
  status.dataset.requestId=request.requestId;status.dataset.documentId=request.documentId;
  frame.contentWindow.postMessage({...request,version:99},childOrigin);
  frame.contentWindow.postMessage(request,childOrigin,[request.bytes]);

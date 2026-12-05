@@ -58,6 +58,15 @@ try{
   await page.waitForFunction(()=>document.querySelector("#communication").textContent==="PASS");
   assert.equal(await page.evaluate(()=>localStorage.getItem("prose-synthetic-manuscript")),"preserved");
   console.log("PASS: invalid signatures, truncated/broken PDF, password-required PDF, cleanup and fresh-frame recovery");
+  for(const [kind,state] of [["extract-text","PASS"],["extract-empty","NO_TEXT"]]){
+   await fresh();await page.locator("#pages").selectOption(kind);await page.locator("#inspect").click();
+   await page.waitForFunction(()=>!["READY","RUNNING"].includes(document.querySelector("#communication").textContent));
+   assert.equal(await comm.textContent(),state);
+   const reply=JSON.parse(await comm.getAttribute("data-result"));
+   if(kind==="extract-text"){assert.equal(reply.type,"text");assert.equal(reply.pages,2);assert.equal(reply.text.trim().split(/\s*\n\s*\n\s*/).length,2);assert.equal(reply.text.match(/PROSE synthetic text/g)?.length,2);}
+   else assert.equal(reply.code,"NO_TEXT");
+   assert.equal(await page.frameLocator("iframe").locator("#status").getAttribute("data-cleanup"),"terminated");
+  }
   assert.equal(harness.blockedHits(),0);
   assert.deepEqual(unexpected,[]);
   console.log("PASS: synthetic one-page PDF; distinct origin; parent storage denied; frame and probe worker fetch blocked; explicit PDF worker.");

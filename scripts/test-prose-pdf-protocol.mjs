@@ -15,3 +15,6 @@ assert.equal(consume({source,origin,data:good},source,origin,null),null);
 assert.equal(trusted({source,origin},source,"null"),false);
 assert.equal(response(request,101).code,"LIMIT");
 console.log("PASS: protocol schema, byte bounds, correlation, source/origin, stale response and page bounds");
+
+const extract={...request,type:"extract"}, exp={...expected,type:"extract"};
+assert(validateRequest(extract));const textReply=response(extract,2,"hello\n\nworld");assert(validateResponse(textReply,exp));assert(!validateResponse(textReply,expected));assert(!validateResponse(good,exp));assert(!validateResponse({...textReply,text:"x".repeat(250001)},exp));assert(!validateResponse({...textReply,text:" "},exp));assert(!validateResponse({...textReply,html:"<img>"},exp));assert.equal(response(extract,1," ").code,"NO_TEXT");
