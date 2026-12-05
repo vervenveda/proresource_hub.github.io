@@ -28,3 +28,14 @@ export function consume(event,source,origin,expected){return trusted(event,sourc
 export function validateCancel(v,expected){
  return !!expected&&shape(v,["version","type","requestId","documentId"])&&v.version===VERSION&&v.type==="cancel"&&id(v.requestId)&&id(v.documentId)&&v.requestId===expected.requestId&&v.documentId===expected.documentId;
 }
+
+export function validateHello(v){
+ return shape(v,["version","type","requestId","documentId"])&&v.version===VERSION&&v.type==="hello"&&id(v.requestId)&&id(v.documentId);
+}
+export function readyReply(hello){
+ if(!validateHello(hello))throw Error("Invalid hello");
+ return {...hello,type:"ready"};
+}
+export function validateReady(v,expected){
+ return !!expected&&shape(v,["version","type","requestId","documentId"])&&v.version===VERSION&&v.type==="ready"&&id(v.requestId)&&id(v.documentId)&&v.requestId===expected.requestId&&v.documentId===expected.documentId;
+}

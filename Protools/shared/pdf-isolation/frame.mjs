@@ -1,14 +1,19 @@
 import {getDocument,PDFWorker,version} from "/engine/pdf.mjs";
 const status=document.querySelector("#status");
 import {fixture} from "/fixture.mjs";
-import {trusted,validateRequest,response,VERSION,validateCancel,MAX_PAGES} from "/protocol.mjs";
+import {trusted,validateRequest,response,VERSION,validateCancel,MAX_PAGES,validateHello,readyReply} from "/protocol.mjs";
 const parentOrigin=new URL(import.meta.url).searchParams.get("parent");
 import {lifecycle,addCharacters} from "/limits.mjs";
-let accepted=false,ready=false,current=null;
+let accepted=false,ready=false,current=null,session=null;
 window.addEventListener("message",event=>{
  if(!ready||!trusted(event,parent,parentOrigin))return;
  if(current&&validateCancel(event.data,current.request)){current.life.finish("CANCELLED");return;}
- if(!validateRequest(event.data)||accepted)return;
+ if(validateHello(event.data)&&!accepted){
+  if(!session)session=event.data;
+  if(session.requestId===event.data.requestId&&session.documentId===event.data.documentId)parent.postMessage(readyReply(session),parentOrigin);
+  return;
+ }
+ if(!validateRequest(event.data)||accepted||!session||event.data.requestId!==session.requestId||event.data.documentId!==session.documentId)return;
  accepted=true;
  const request=event.data;
  let port,worker,task;

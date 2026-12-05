@@ -18,3 +18,7 @@ console.log("PASS: protocol schema, byte bounds, correlation, source/origin, sta
 
 const extract={...request,type:"extract"}, exp={...expected,type:"extract"};
 assert(validateRequest(extract));const textReply=response(extract,2,"hello\n\nworld");assert(validateResponse(textReply,exp));assert(!validateResponse(textReply,expected));assert(!validateResponse(good,exp));assert(!validateResponse({...textReply,text:"x".repeat(250001)},exp));assert(!validateResponse({...textReply,text:" "},exp));assert(!validateResponse({...textReply,html:"<img>"},exp));assert.equal(response(extract,1," ").code,"NO_TEXT");
+
+const {validateHello,readyReply,validateReady}=await import("../Protools/shared/pdf-isolation/protocol.mjs");
+const hello={version:1,type:"hello",...expected};
+assert(validateHello(hello));assert(!validateHello({...hello,bytes:request.bytes}));assert(validateReady(readyReply(hello),expected));assert(!validateReady({...readyReply(hello),requestId:"c".repeat(32)},expected));assert(!validateReady({...readyReply(hello),text:"unexpected"},expected));
