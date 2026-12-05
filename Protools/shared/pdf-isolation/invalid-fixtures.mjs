@@ -5,6 +5,8 @@ const encrypted="JVBERi0xLjMKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgPGVlMTEyNjg1ZWQ
 const encode=s=>new TextEncoder().encode(s);
 export function testFixture(kind){
  switch(kind){
+  case "extract-text":return fixture(2,true);
+  case "extract-empty":return fixture(1);
   case "1":return fixture(1);
   case "101":return fixture(101);
   case "nonpdf":return encode("This is not a PDF.");

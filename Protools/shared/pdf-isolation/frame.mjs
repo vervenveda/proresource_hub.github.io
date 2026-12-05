@@ -20,9 +20,9 @@ window.addEventListener("message",event=>{
    port?.terminate();
    status.dataset.cleanup="terminated";
   },
-  settle(code,pages){
+  settle(code,value){
    current=null;
-   parent.postMessage(code==="OK"?response(request,pages):{version:VERSION,type:"error",requestId:request.requestId,documentId:request.documentId,code},parentOrigin);
+   parent.postMessage(code==="OK"?response(request,value.pages,value.text):{version:VERSION,type:"error",requestId:request.requestId,documentId:request.documentId,code},parentOrigin);
   }
  });
  current={request,life};
@@ -37,21 +37,22 @@ window.addEventListener("message",event=>{
    task.onPassword=()=>life.finish("PASSWORD_REQUIRED");
    const doc=await task.promise;if(!life.active)return;
    if(!Number.isSafeInteger(doc.numPages)||doc.numPages<1||doc.numPages>MAX_PAGES){life.finish("LIMIT");return;}
-   let count=0;
+   let count=0;const parts=[];const append=text=>{count=addCharacters(count,text);if(request.type==="extract"&&text.length)parts.push(text);};
    for(let n=1;n<=doc.numPages;n++){
+    if(n>1&&request.type==="extract")append("\n\n");
     const page=await doc.getPage(n);if(!life.active)return;
     const reader=page.streamTextContent().getReader();
     try{
      while(life.active){
       const {done,value}=await reader.read();if(!life.active)return;if(done)break;
-      for(const item of value.items)if(typeof item.str==="string")count=addCharacters(count,item.str);
+      for(const item of value.items)if(typeof item.str==="string"){append(item.str);if(request.type==="extract")append(item.hasEOL?"\n":" ");}
      }
     }finally{if(!life.active)void reader.cancel().catch(()=>{});reader.releaseLock();}
     page.cleanup();
    }
    if(!life.active)return;
    await task.destroy();task=null;
-   life.finish("OK",doc.numPages);
+   life.finish("OK",{pages:doc.numPages,text:request.type==="extract"?parts.join(""):undefined});
   }catch(e){life.finish(e?.message==="LIMIT"?"LIMIT":e?.name==="InvalidPDFException"?"INVALID_PDF":e?.name==="PasswordException"?"PASSWORD_REQUIRED":"PROCESSING");}
  })();
 });
