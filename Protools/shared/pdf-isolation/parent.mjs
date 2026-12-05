@@ -1,5 +1,5 @@
-import {fixture} from "/fixture.mjs";
-import {consume,VERSION} from "/protocol.mjs";
+import {testFixture} from "/invalid-fixtures.mjs";
+import {consume,VERSION,validateRequest} from "/protocol.mjs";
 import {PARENT_MS} from "/limits.mjs";
 const frame=document.querySelector("iframe"),childOrigin=new URL(frame.src).origin;
 const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
@@ -25,7 +25,8 @@ window.addEventListener("message",event=>{
 });
 document.querySelector("#inspect").addEventListener("click",()=>{
  if(started)return;started=true;
- const request={version:VERSION,type:"inspect",requestId:id(),documentId:id(),bytes:fixture(Number(document.querySelector("#pages").value)).buffer};
+ const request={version:VERSION,type:"inspect",requestId:id(),documentId:id(),bytes:testFixture(document.querySelector("#pages").value).buffer};
+ if(!validateRequest(request)){status.textContent="INVALID_PDF";return;}
  pending={requestId:request.requestId,documentId:request.documentId,timer:setTimeout(()=>cancel("TIMEOUT"),PARENT_MS)};
  status.dataset.requestId=request.requestId;status.dataset.documentId=request.documentId;
  frame.contentWindow.postMessage({...request,version:99},childOrigin);

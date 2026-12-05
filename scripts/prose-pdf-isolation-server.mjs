@@ -20,9 +20,9 @@ export async function startHarness(){
   });
   const parent=createServer(async(req,res)=>{
     const csp=common+" script-src 'self'; frame-src "+childOrigin+"; frame-ancestors 'none';";
-    if(req.method==="GET"&&["/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs"].includes(req.url)){try{return send(res,200,await readFile(new URL(req.url.slice(1),here)),"text/javascript; charset=utf-8",csp);}catch{return send(res,500,"Asset unavailable","text/plain",csp);}}
+    if(req.method==="GET"&&["/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs","/invalid-fixtures.mjs"].includes(req.url)){try{return send(res,200,await readFile(new URL(req.url.slice(1),here)),"text/javascript; charset=utf-8",csp);}catch{return send(res,500,"Asset unavailable","text/plain",csp);}}
     if(req.method!=="GET"||req.url!=="/")return send(res,404,"Not found","text/plain",csp);
-    send(res,200,'<!doctype html><meta charset="utf-8"><title>PROSE isolation test only</title><iframe title="Isolated synthetic fixture" sandbox="allow-scripts allow-same-origin" src="'+childOrigin+'/frame"></iframe><label>Fixture pages <select id="pages"><option>1</option><option>101</option></select></label><button id="cancel">Cancel</button><button id="switch">Switch document</button><button id="inspect">Inspect synthetic PDF</button><p id="communication">READY</p><script type="module" src="/parent.mjs"></script>',"text/html; charset=utf-8",csp);
+    send(res,200,'<!doctype html><meta charset="utf-8"><title>PROSE isolation test only</title><iframe title="Isolated synthetic fixture" sandbox="allow-scripts allow-same-origin" src="'+childOrigin+'/frame"></iframe><label>Fixture pages <select id="pages"><option>1</option><option>101</option><option>nonpdf</option><option>badheader</option><option>truncated</option><option>broken</option><option>encrypted</option></select></label><button id="cancel">Cancel</button><button id="switch">Switch document</button><button id="inspect">Inspect synthetic PDF</button><p id="communication">READY</p><script type="module" src="/parent.mjs"></script>',"text/html; charset=utf-8",csp);
   });
   try{parentOrigin=await listen(parent);childOrigin=await listen(child);}
   catch(e){parent.close();child.close();throw e;}

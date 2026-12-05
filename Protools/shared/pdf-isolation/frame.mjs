@@ -34,7 +34,7 @@ window.addEventListener("message",event=>{
    await worker.promise;if(!life.active)return;
    if(worker.port!==port)throw Error("worker fallback");
    task=getDocument({data:new Uint8Array(request.bytes),worker,withCredentials:false,disableRange:true,disableStream:true,disableAutoFetch:true,enableXfa:false,useWasm:false,useWorkerFetch:false,disableFontFace:true,useSystemFonts:false,stopAtErrors:true,maxImageSize:20000000,disableWorkerRendering:true});
-   task.onPassword=()=>life.finish("PROCESSING");
+   task.onPassword=()=>life.finish("PASSWORD_REQUIRED");
    const doc=await task.promise;if(!life.active)return;
    if(!Number.isSafeInteger(doc.numPages)||doc.numPages<1||doc.numPages>MAX_PAGES){life.finish("LIMIT");return;}
    let count=0;
@@ -52,7 +52,7 @@ window.addEventListener("message",event=>{
    if(!life.active)return;
    await task.destroy();task=null;
    life.finish("OK",doc.numPages);
-  }catch(e){life.finish(e?.message==="LIMIT"?"LIMIT":"PROCESSING");}
+  }catch(e){life.finish(e?.message==="LIMIT"?"LIMIT":e?.name==="InvalidPDFException"?"INVALID_PDF":e?.name==="PasswordException"?"PASSWORD_REQUIRED":"PROCESSING");}
  })();
 });
 window.addEventListener("pagehide",()=>current?.life.finish("CANCELLED"));

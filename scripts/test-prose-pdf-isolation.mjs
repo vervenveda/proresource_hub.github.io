@@ -5,7 +5,7 @@ const harness=await startHarness();let browser;
 try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({serviceWorkers:"block"});
-  const allowed=new Set([...["/","/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs"].map(p=>harness.parentOrigin+p),...["/frame","/frame.mjs?parent="+encodeURIComponent(harness.parentOrigin),"/protocol.mjs","/fixture.mjs","/limits.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
+  const allowed=new Set([...["/","/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs","/invalid-fixtures.mjs"].map(p=>harness.parentOrigin+p),...["/frame","/frame.mjs?parent="+encodeURIComponent(harness.parentOrigin),"/protocol.mjs","/fixture.mjs","/limits.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
   const unexpected=[];
   await context.route("**/*",route=>{const url=route.request().url();if(!allowed.has(url)){unexpected.push(url);return route.abort();}return route.continue();});
   const page=await context.newPage();
@@ -41,6 +41,23 @@ try{
    assert.equal(await page.locator("#communication").textContent(),expected);
    assert.equal(await page.locator("iframe").count(),0);
   }
+  await page.evaluate(()=>localStorage.setItem("prose-synthetic-manuscript","preserved"));
+  for(const [kind,expected] of [["nonpdf",["INVALID_PDF"]],["badheader",["INVALID_PDF"]],["truncated",["INVALID_PDF","PROCESSING"]],["broken",["INVALID_PDF","PROCESSING"]],["encrypted",["PASSWORD_REQUIRED"]]]){
+   await fresh();
+   await page.locator("#pages").selectOption(kind);
+   await page.locator("#inspect").click();
+   await page.waitForFunction(()=>!["READY","RUNNING"].includes(document.querySelector("#communication").textContent),{},{timeout:20000});
+   const state=await page.locator("#communication").textContent();
+   assert(expected.includes(state),kind+": "+state);
+   if(kind==="nonpdf"||kind==="badheader")assert.equal(await page.frameLocator("iframe").locator("#status").getAttribute("data-cleanup"),null);
+   else assert.equal(await page.frameLocator("iframe").locator("#status").getAttribute("data-cleanup"),"terminated");
+   assert.equal(await page.evaluate(()=>localStorage.getItem("prose-synthetic-manuscript")),"preserved");
+  }
+  await fresh();
+  await page.locator("#inspect").click();
+  await page.waitForFunction(()=>document.querySelector("#communication").textContent==="PASS");
+  assert.equal(await page.evaluate(()=>localStorage.getItem("prose-synthetic-manuscript")),"preserved");
+  console.log("PASS: invalid signatures, truncated/broken PDF, password-required PDF, cleanup and fresh-frame recovery");
   assert.equal(harness.blockedHits(),0);
   assert.deepEqual(unexpected,[]);
   console.log("PASS: synthetic one-page PDF; distinct origin; parent storage denied; frame and probe worker fetch blocked; explicit PDF worker.");
