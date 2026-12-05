@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {lifecycle,addCharacters,MAX_CHARS} from "../Protools/shared/pdf-isolation/limits.mjs";
+import {validateCancel} from "../Protools/shared/pdf-isolation/protocol.mjs";
+let timer,cleanups=0,replies=[],cleared=0;
+const create=()=>lifecycle({terminate(){cleanups++;},settle(...v){replies.push(v);},schedule(fn){timer=fn;return 1;},unschedule(){cleared++;}});
+let job=create();assert(job.active);assert(job.finish("CANCELLED"));assert(!job.active);assert(!job.finish("OK",1));timer();assert.equal(cleanups,1);assert.equal(cleared,1);assert.deepEqual(replies,[["CANCELLED",undefined]]);
+job=create();timer();assert(!job.active);assert(!job.finish("OK",1));assert.equal(cleanups,2);assert.equal(replies[1][0],"TIMEOUT");
+job=create();assert(job.finish("OK",1));assert.equal(cleanups,3);
+assert.equal(addCharacters(MAX_CHARS-1,"x"),MAX_CHARS);
+assert.throws(()=>addCharacters(MAX_CHARS,"x"),/LIMIT/);
+assert.throws(()=>addCharacters(-1,"x"),/LIMIT/);
+assert.throws(()=>addCharacters(0,null),/LIMIT/);
+const ids={requestId:"a".repeat(32),documentId:"b".repeat(32)},cancel={version:1,type:"cancel",...ids};
+assert(validateCancel(cancel,ids));assert(!validateCancel({...cancel,documentId:"c".repeat(32)},ids));assert(!validateCancel({...cancel,bytes:new ArrayBuffer(8)},ids));assert(!validateCancel(cancel,null));
+console.log("PASS: terminal lifecycle, timeout, cleanup, stale completion, text budget and cancel correlation");
