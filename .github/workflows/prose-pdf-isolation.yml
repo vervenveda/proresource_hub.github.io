@@ -1,0 +1,32 @@
+name: PROSE PDF isolation foundation
+on:
+  pull_request:
+    paths:
+      - 'Protools/shared/pdf-isolation/**'
+      - 'Protools/shared/vendor/pdfjs/**'
+      - 'scripts/*prose-pdf*'
+      - '.github/workflows/prose-pdf-isolation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify committed vendor bytes
+        run: |
+          node scripts/verify-prose-pdfjs.mjs
+          node scripts/verify-prose-pdfjs-receipt.mjs
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Synthetic isolation proof
+        run: node scripts/test-prose-pdf-isolation.mjs
