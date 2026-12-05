@@ -45,3 +45,6 @@ jobs:
 
       - name: PDF preview and reconstruction regression
         run: node scripts/test-prose-pdf-preview.mjs
+
+      - name: PDF import transaction regression
+        run: node scripts/test-prose-pdf-transaction.mjs
