@@ -42,3 +42,6 @@ jobs:
 
       - name: Live commissioning script syntax
         run: node --check scripts/verify-prose-pdf-deployment.mjs
+
+      - name: PDF preview and reconstruction regression
+        run: node scripts/test-prose-pdf-preview.mjs
