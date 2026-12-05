@@ -228,6 +228,58 @@
     {const needle="    applyDoc(imported);\n    saveDoc(false);\n    showToast(\"Document imported safely\");";if(!html.includes(needle))throw Error("guard storage and report save failure");html=html.replace(needle,()=>"    if(lower.endsWith(\".docx\")){\n      const engine=await import(\"../../shared/sixbit-prose-image-adapter.v1.mjs\");\n      if(importEpoch!==proseImageDocumentEpoch||importDocId!==String(currentDocId)||importContent!==editor.innerHTML)throw Error(\"Document changed during import; please retry.\");\n      const map=loadDocsMap();map[imported.docId]=imported;let units=0;\n      for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key!==null)units+=key.length+(localStorage.getItem(key)||\"\").length;}\n      const active=localStorage.getItem(STORAGE_KEY_DOC),library=localStorage.getItem(STORAGE_KEY_DOCS_MAP);\n      engine.checkProseImageBudget(units,active===null?0:STORAGE_KEY_DOC.length+active.length,library===null?0:STORAGE_KEY_DOCS_MAP.length+library.length,STORAGE_KEY_DOC.length+JSON.stringify(imported).length+2048,STORAGE_KEY_DOCS_MAP.length+JSON.stringify(map).length+2048);\n    }\n    applyDoc(imported);\n    if(!saveDoc(false)){alert(\"Document opened but local saving failed. Export a backup before leaving.\");return;}\n    showToast(\"Document imported safely\");");}
     {const needle="<div class=\"prose-side-label\">Pro Tools\u003c/div>";if(!html.includes(needle))throw Error("PRO TOOLS heading missing");html=html.replace(needle,()=>"<h2 class=\"prose-side-label\">Pro Tools\u003c/h2>");}
     {const needle="</head>";if(!html.includes(needle))throw Error("sidebar stylesheet insertion missing");html=html.replace(needle,()=>"<style id=\"prose-ux03-sidebar-uniformity\">\n@media screen{\n#prose-app #prose-shell>aside{justify-content:flex-start!important;align-items:stretch!important;gap:0!important}\n#prose-app #prose-shell>aside>.prose-brand-block{display:none!important}\n#prose-app #prose-shell>aside>.prose-side-compact{position:static!important;inset:auto!important;transform:none!important;align-self:stretch!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-sizing:border-box!important}\n#prose-app #prose-shell>aside .prose-side-label{display:block!important;position:static!important;background:transparent!important;color:#292e2a!important;border:0!important;border-bottom:1px solid #ddd8cd!important;border-radius:0!important;box-shadow:none!important;font-family:var(--prose-brand,Georgia,serif)!important;font-size:20px!important;font-weight:400!important;letter-spacing:.08em!important;line-height:1.3!important;text-align:center!important;text-transform:uppercase!important;margin:0 0 5px!important;padding:5px 0 10px!important;box-sizing:border-box!important}\n#prose-app #prose-shell>aside .prose-control-dock{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;margin:0 0 5px!important;width:100%!important;max-width:none!important}\n#prose-app #prose-shell>aside :is(.prose-control-menu,.prose-tool-group,.prose-side-section){width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:7px!important;background:transparent!important;box-sizing:border-box!important}\n#prose-app #prose-shell>aside :is(.prose-control-menu,.prose-tool-group,.prose-side-section)>summary{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;box-sizing:border-box!important;padding:8px 24px!important;margin:0!important;background:#292e2a!important;color:#faf8f0!important;border:1px solid #292e2a!important;border-radius:7px!important;box-shadow:none!important;text-align:center!important;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;list-style:none!important;cursor:pointer}\n#prose-app #prose-shell>aside :is(.prose-control-menu,.prose-tool-group,.prose-side-section)>summary::-webkit-details-marker{display:none}\n#prose-app #prose-shell>aside :is(.prose-control-menu,.prose-tool-group,.prose-side-section)>summary>span[aria-hidden=true]{position:absolute!important;inset-inline-end:9px!important;top:50%!important;transform:translateY(-50%)!important;color:inherit!important}\n#prose-app #prose-shell>aside :is(.prose-control-menu,.prose-tool-group,.prose-side-section)[open]>summary>span[aria-hidden=true]{transform:translateY(-50%) rotate(180deg)!important}\n#prose-app #prose-shell>aside .prose-side-compact :is(button,.pro-tool-btn,.prose-small-btn,.prose-pill-btn){background:#292e2a!important;color:#faf8f0!important;border:1px solid #292e2a!important;border-radius:7px!important;box-shadow:none!important;min-height:44px!important;font-size:16px!important;font-weight:400!important;line-height:1.25!important;text-align:center!important;justify-content:center!important;white-space:normal!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}\n#prose-app #prose-shell>aside :is(.prose-control-menu-body,.prose-tool-group-body) button{width:100%!important;min-width:0!important;margin:0!important;padding:8px 6px!important}\n#prose-app #prose-shell>aside .prose-control-menu-fields{grid-template-columns:minmax(0,1fr)!important}\n#prose-app #prose-shell>aside .prose-wordbank-entry{grid-template-columns:minmax(0,1fr) auto!important}\n#prose-app #prose-shell>aside .prose-wordbank-entry button{padding:6px 8px!important}\n#prose-app #prose-shell>aside :is(summary,button):hover{background:#424b44!important;color:#faf8f0!important}\n#prose-app #prose-shell>aside :is(summary,button):focus-visible{outline:2px solid #a48a50!important;outline-offset:2px!important}\n#prose-app #prose-shell>aside button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #faf8f0!important}\n#prose-app #prose-shell>aside button:disabled{opacity:.55!important;cursor:not-allowed!important}\n}\n\u003c/style>"+needle);}
+
+    // One release-owned registry; never enable PDF via query string or local storage.
+    const pdfReleaseOrigin = null;
+    const formatRegistry = [
+      {id:"txt",extensions:["txt"],mime:"text/plain"},
+      {id:"html",extensions:["html","htm"],mime:"text/html"},
+      {id:"docx",extensions:["docx"],mime:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+      {id:"pdf",extensions:["pdf"],mime:"application/pdf",enabled:!!pdfReleaseOrigin}
+    ];
+    const enabledFormats=formatRegistry.filter(f=>f.enabled!==false);
+    const importAccept=enabledFormats.flatMap(f=>f.extensions.map(x=>"."+x)).concat(enabledFormats.map(f=>f.mime)).join(",");
+    const pdfModules=["transaction.mjs","preview.mjs","import-adapter.mjs","protocol.mjs","limits.mjs"];
+    if(pdfReleaseOrigin){
+      const u=new URL(pdfReleaseOrigin);
+      if(u.origin!==pdfReleaseOrigin||u.protocol!=="https:"||location.protocol!=="https:"||u.hostname===new URL(location.href).hostname||/[\s;']/u.test(u.href))throw Error("Invalid PDF release origin");
+      const sources=pdfModules.map(name=>new URL("../../shared/pdf-isolation/"+name,location.href)).map(url=>{
+        if(url.origin!==location.origin||/[\s;']/u.test(url.href))throw Error("Invalid PDF module URL");
+        return url.href;
+      }).join(" ");
+      html=requiredReplace(html," "+proseModuleSources+";"," "+proseModuleSources+" "+sources+";","PDF module policy");
+      html=requiredReplace(html,"frame-src 'none';","frame-src "+u.origin+";","PDF frame policy");
+    }
+    html=requiredReplace(html,'accept=".txt,.html,.htm,.docx,text/plain,text/html,application/vnd.openxmlformats-officedocument.wordprocessingml.document"','accept="'+importAccept+'"','canonical import registry picker');
+    const registryCode="  const proseImportFormats="+JSON.stringify(enabledFormats)+";\n  const prosePdfOrigin="+JSON.stringify(pdfReleaseOrigin)+";\n  function proseImportFormat(name){const ext=String(name||'').toLowerCase().split('.').pop();return String(name||'').includes('.')?proseImportFormats.find(f=>f.extensions.includes(ext))?.id:null;}\n";
+    const pdfBridgeCode=[
+      "  let prosePdfImporter=null,prosePdfImportBusy=false;",
+      "  async function importProsePdf(file){",
+      "    if(!prosePdfOrigin)throw Error('PDF import is not yet available.');",
+      "    if(prosePdfImportBusy)throw Error('A PDF import is already running.');",
+      "    prosePdfImportBusy=true;",
+      "    const controller=new AbortController();",
+      "    const snapshot=()=>{const d=getDoc();delete d.updatedAt;return JSON.stringify(d);};",
+      "    const epoch=proseImageDocumentEpoch,identity=snapshot();",
+      "    const current=()=>epoch===proseImageDocumentEpoch&&snapshot()===identity;",
+      "    const storageChanged=e=>{if(e.key===null||[STORAGE_KEY_DOC,STORAGE_KEY_DOCS_MAP,STORAGE_KEY_RECENTS].includes(e.key))controller.abort();};",
+      "    window.addEventListener('storage',storageChanged);",
+      "    try{",
+      "      if(!prosePdfImporter)prosePdfImporter=(await import('../../shared/pdf-isolation/transaction.mjs')).createPdfImporter();",
+      "      const imported=await prosePdfImporter(file,{processorOrigin:prosePdfOrigin,signal:controller.signal,isCurrent:current,protectCurrent:flushPendingAutosave,storage:localStorage,libraryKey:STORAGE_KEY_DOCS_MAP,normalizeDoc,maxDocuments:LIMITS.maxDocuments});",
+      "      if(!imported)return;",
+      "      if(!current()||controller.signal.aborted){alert('PDF saved in the library. The current document was not changed.');return;}",
+      "      try{localStorage.setItem(STORAGE_KEY_DOC,JSON.stringify(imported));}catch(e){alert('PDF saved in the library, but could not be opened automatically.');return;}",
+      "      applyDoc(imported);touchRecents(imported);setSaveStatus('PDF document saved.');showToast('PDF document imported safely');",
+      "    }finally{window.removeEventListener('storage',storageChanged);prosePdfImportBusy=false;}",
+      "  }",
+      ""
+    ].join("\n");
+    html=requiredReplace(html,'  async function importStandaloneDocument(file){',registryCode+pdfBridgeCode+'  async function importStandaloneDocument(file){','PDF editor bridge');
+    html=requiredReplace(html,'    if(!/\\.(txt|html?|docx)$/i.test(lower))throw new Error("Supported formats: TXT, HTML and DOCX. Download Google Docs as DOCX. PDF import is not yet available.");','    const importFormat=proseImportFormat(file.name);\n    if(importFormat==="pdf")return importProsePdf(file);\n    if(!importFormat)throw new Error("Supported formats: "+proseImportFormats.map(f=>f.id.toUpperCase()).join(", ")+". "+(prosePdfOrigin?"":"PDF import is not yet available."));','authoritative format routing');
+    // Extension selects parser; MIME cannot turn a TXT file into executable markup.
+    html=requiredReplace(html,'lower.endsWith(".html")||lower.endsWith(".htm")||file.type==="text/html"','importFormat==="html"','extension-owned HTML routing');
+
     document.open();
     document.write(html);
     document.close();

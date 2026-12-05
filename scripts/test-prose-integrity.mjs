@@ -54,3 +54,13 @@ for(const href of ['https://vervenveda.com/proresource_hub.github.io/Protools/PR
  assert.ok(csp.includes("connect-src 'self';")&&csp.includes("frame-src 'none';"));
 }
 console.log('PASS: exact local DOCX and image module CSP authorization on production, mirror and loopback routes');
+
+for(const html of [production,recovery]){
+ const picker=html.match(/id="prose-import-document-file"[^>]*accept="([^"]+)"/)[1];
+ assert.deepEqual(picker.split(","),[".txt",".html",".htm",".docx","text/plain","text/html","application/vnd.openxmlformats-officedocument.wordprocessingml.document"]);
+ assert.ok(html.includes("const prosePdfOrigin=null;"));
+ assert.ok(html.includes('if(importFormat==="pdf")return importProsePdf(file);'));
+ assert.ok(html.includes('else if(importFormat==="html")'));
+ assert.ok(html.includes("frame-src 'none';"));
+}
+console.log("PASS: canonical import registry, disabled PDF release, extension-owned HTML routing");
