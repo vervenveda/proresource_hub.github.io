@@ -39,3 +39,6 @@ jobs:
 
       - name: Production processor HTTP contract
         run: node scripts/test-prose-pdf-production-server.mjs
+
+      - name: Live commissioning script syntax
+        run: node --check scripts/verify-prose-pdf-deployment.mjs
