@@ -2,6 +2,7 @@ name: PROSE PDF isolation foundation
 on:
   pull_request:
     paths:
+      - 'Protools/PROSE/Editorial Suite/**'
       - 'Protools/shared/pdf-isolation/**'
       - 'Protools/shared/vendor/pdfjs/**'
       - 'scripts/*prose-pdf*'
@@ -48,3 +49,6 @@ jobs:
 
       - name: PDF import transaction regression
         run: node scripts/test-prose-pdf-transaction.mjs
+
+      - name: Canonical PDF editor end-to-end regression
+        run: node scripts/test-prose-pdf-editor-browser.mjs
