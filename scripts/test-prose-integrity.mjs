@@ -21,11 +21,11 @@ for(const id of ['prose-editor','prose-title','prose-save-button','prose-export-
 console.log('PROSE script boundary, syntax, privacy baseline and feature-preservation checks passed');
 
 const previewAlias=readFileSync(dir+'editingsuite_preview.html','utf8');
-async function assemble(search){
+async function assemble(search,href='https://vervenveda.com/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_index.html'){
  let output='',error='';
  const script=loader.match(/<script>([\s\S]*?)<\/script>/)[1];
  const task=new Function('fetch','document','console','location','return '+script.trim().replace(/;$/,''));
- await task(async()=>({ok:true,text:async()=>core}),{open(){},write(s){output=s},close(){},body:{innerHTML:''},querySelector(){return {set textContent(v){error=v}}}},{error(e){error=String(e)}},{search});
+ await task(async()=>({ok:true,text:async()=>core}),{open(){},write(s){output=s},close(){},body:{innerHTML:''},querySelector(){return {set textContent(v){error=v}}}},{error(e){error=String(e)}},{search,href,origin:new URL(href).origin});
  assert.ok(output,error||'loader did not assemble');
  return output;
 }
@@ -43,3 +43,14 @@ let redirect='';
 new Function('location',previewAlias.match(/<script>([\s\S]*?)<\/script>/)[1])({href:'https://example.test/a/editingsuite_preview.html?library=1#x',search:'?library=1',hash:'#x',replace(v){redirect=v}});
 assert.equal(redirect,'https://example.test/a/editingsuite_index.html?library=1&workspace=preview#x');
 console.log('PROSE production assembly, recovery namespace parity and legacy route checks passed');
+
+for(const href of ['https://vervenveda.com/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_index.html','https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_index.html','http://127.0.0.1:8080/Protools/PROSE/Editorial%20Suite/editingsuite_index.html']){
+ const html=await assemble('',href);
+ const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+ const scripts=csp.match(/script-src ([^;]+);/)[1].split(' ');
+ for(const name of ['sixbit-docx-media.v1.mjs','sixbit-prose-image-adapter.v1.mjs','sixbit-image-core.v1.mjs'])assert.ok(scripts.includes(new URL('../../shared/'+name,href).href),name);
+ assert.equal(scripts.length,12);
+ assert.ok(!scripts.includes("'self'")&&!scripts.includes("'unsafe-eval'")&&!scripts.includes('*'));
+ assert.ok(csp.includes("connect-src 'self';")&&csp.includes("frame-src 'none';"));
+}
+console.log('PASS: exact local DOCX and image module CSP authorization on production, mirror and loopback routes');
