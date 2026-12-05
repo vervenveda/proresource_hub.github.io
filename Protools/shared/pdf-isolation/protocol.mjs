@@ -11,7 +11,7 @@ export function validateRequest(v){
 export function validateResponse(v,expected){
  if(!expected||!v||v.version!==VERSION||v.requestId!==expected.requestId||v.documentId!==expected.documentId||!id(v.requestId)||!id(v.documentId))return false;
  if(v.type==="result")return shape(v,["version","type","requestId","documentId","pages"])&&Number.isSafeInteger(v.pages)&&v.pages>=1&&v.pages<=MAX_PAGES;
- return v.type==="error"&&shape(v,["version","type","requestId","documentId","code"])&&["LIMIT","PROCESSING","CANCELLED","TIMEOUT"].includes(v.code);
+ return v.type==="error"&&shape(v,["version","type","requestId","documentId","code"])&&["LIMIT","PROCESSING","CANCELLED","TIMEOUT","PASSWORD_REQUIRED","INVALID_PDF"].includes(v.code);
 }
 export function response(request,pages){
  const base={version:VERSION,requestId:request.requestId,documentId:request.documentId};
