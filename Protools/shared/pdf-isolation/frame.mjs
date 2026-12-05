@@ -1,24 +1,61 @@
 import {getDocument,PDFWorker,version} from "/engine/pdf.mjs";
 const status=document.querySelector("#status");
 import {fixture} from "/fixture.mjs";
-import {trusted,validateRequest,response,VERSION} from "/protocol.mjs";
+import {trusted,validateRequest,response,VERSION,validateCancel,MAX_PAGES} from "/protocol.mjs";
 const parentOrigin=new URL(import.meta.url).searchParams.get("parent");
-let accepted=false,ready=false;
-window.addEventListener("message",async event=>{
- if(!ready||!trusted(event,parent,parentOrigin)||!validateRequest(event.data)||accepted)return;
+import {lifecycle,addCharacters} from "/limits.mjs";
+let accepted=false,ready=false,current=null;
+window.addEventListener("message",event=>{
+ if(!ready||!trusted(event,parent,parentOrigin))return;
+ if(current&&validateCancel(event.data,current.request)){current.life.finish("CANCELLED");return;}
+ if(!validateRequest(event.data)||accepted)return;
  accepted=true;
  const request=event.data;
- let port,worker,task,timer;
- try{
-  port=new Worker("/engine/pdf.worker.mjs",{type:"module"});
-  worker=PDFWorker.create({port});
-  const fail=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("timeout")),10000);port.addEventListener("error",()=>reject(Error("worker")),{once:true});});
-  const pages=await Promise.race([(async()=>{await worker.promise;if(worker.port!==port)throw Error("worker fallback");task=getDocument({data:new Uint8Array(request.bytes),worker,withCredentials:false,disableRange:true,disableStream:true,disableAutoFetch:true,enableXfa:false,useWasm:false,useWorkerFetch:false,disableFontFace:true,useSystemFonts:false,stopAtErrors:true,maxImageSize:20000000,disableWorkerRendering:true});task.onPassword=()=>{void task.destroy().catch(()=>{});};const doc=await task.promise;return doc.numPages;})(),fail]);
-  await Promise.race([task.destroy(),fail]);task=null;
-  parent.postMessage(response(request,pages),parentOrigin);
- }catch{parent.postMessage({version:VERSION,type:"error",requestId:request.requestId,documentId:request.documentId,code:"PROCESSING"},parentOrigin);}
- finally{clearTimeout(timer);if(task)void task.destroy().catch(()=>{});worker?.destroy();port?.terminate();}
+ let port,worker,task;
+ const life=lifecycle({
+  terminate(){
+   // Do not wait for an unresponsive PDF worker to acknowledge destruction.
+   try{if(task)void task.destroy().catch(()=>{});}catch{}
+   try{worker?.destroy();}catch{}
+   port?.terminate();
+   status.dataset.cleanup="terminated";
+  },
+  settle(code,pages){
+   current=null;
+   parent.postMessage(code==="OK"?response(request,pages):{version:VERSION,type:"error",requestId:request.requestId,documentId:request.documentId,code},parentOrigin);
+  }
+ });
+ current={request,life};
+ void (async()=>{
+  try{
+   port=new Worker("/engine/pdf.worker.mjs",{type:"module"});
+   port.addEventListener("error",()=>life.finish("PROCESSING"),{once:true});
+   worker=PDFWorker.create({port});
+   await worker.promise;if(!life.active)return;
+   if(worker.port!==port)throw Error("worker fallback");
+   task=getDocument({data:new Uint8Array(request.bytes),worker,withCredentials:false,disableRange:true,disableStream:true,disableAutoFetch:true,enableXfa:false,useWasm:false,useWorkerFetch:false,disableFontFace:true,useSystemFonts:false,stopAtErrors:true,maxImageSize:20000000,disableWorkerRendering:true});
+   task.onPassword=()=>life.finish("PROCESSING");
+   const doc=await task.promise;if(!life.active)return;
+   if(!Number.isSafeInteger(doc.numPages)||doc.numPages<1||doc.numPages>MAX_PAGES){life.finish("LIMIT");return;}
+   let count=0;
+   for(let n=1;n<=doc.numPages;n++){
+    const page=await doc.getPage(n);if(!life.active)return;
+    const reader=page.streamTextContent().getReader();
+    try{
+     while(life.active){
+      const {done,value}=await reader.read();if(!life.active)return;if(done)break;
+      for(const item of value.items)if(typeof item.str==="string")count=addCharacters(count,item.str);
+     }
+    }finally{if(!life.active)void reader.cancel().catch(()=>{});reader.releaseLock();}
+    page.cleanup();
+   }
+   if(!life.active)return;
+   await task.destroy();task=null;
+   life.finish("OK",doc.numPages);
+  }catch(e){life.finish(e?.message==="LIMIT"?"LIMIT":"PROCESSING");}
+ })();
 });
+window.addEventListener("pagehide",()=>current?.life.finish("CANCELLED"));
 async function run(){
   let port,worker,task,timer,probe;
   const result={version,storageDenied:false,frameFetchDenied:false,workerFetchDenied:false,realWorker:false,pages:0};
