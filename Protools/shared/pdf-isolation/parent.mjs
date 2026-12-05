@@ -1,0 +1,22 @@
+import {fixture} from "/fixture.mjs";
+import {consume,VERSION} from "/protocol.mjs";
+const frame=document.querySelector("iframe"),childOrigin=new URL(frame.src).origin;
+const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+const status=document.querySelector("#communication");
+let pending=null,started=false;
+window.addEventListener("message",event=>{
+ const result=consume(event,frame.contentWindow,childOrigin,pending);
+ if(!result)return;
+ clearTimeout(pending.timer);pending=null;
+ status.dataset.result=JSON.stringify(result);
+ status.textContent=result.type==="result"?"PASS":"FAIL";
+});
+document.querySelector("#inspect").addEventListener("click",()=>{
+ if(started)return;started=true;
+ const request={version:VERSION,type:"inspect",requestId:id(),documentId:id(),bytes:fixture().buffer};
+ pending={requestId:request.requestId,documentId:request.documentId,timer:setTimeout(()=>{pending=null;status.textContent="FAIL";},15000)};
+ status.dataset.requestId=request.requestId;status.dataset.documentId=request.documentId;
+ frame.contentWindow.postMessage({...request,version:99},childOrigin);
+ frame.contentWindow.postMessage(request,childOrigin,[request.bytes]);
+ status.dataset.transferred=String(request.bytes.byteLength===0);
+});

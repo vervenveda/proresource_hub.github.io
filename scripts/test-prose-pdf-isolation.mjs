@@ -5,7 +5,7 @@ const harness=await startHarness();let browser;
 try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({serviceWorkers:"block"});
-  const allowed=new Set([harness.parentOrigin+"/",...["/frame","/frame.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
+  const allowed=new Set([...["/","/parent.mjs","/protocol.mjs","/fixture.mjs"].map(p=>harness.parentOrigin+p),...["/frame","/frame.mjs?parent="+encodeURIComponent(harness.parentOrigin),"/protocol.mjs","/fixture.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
   const unexpected=[];
   await context.route("**/*",route=>{const url=route.request().url();if(!allowed.has(url)){unexpected.push(url);return route.abort();}return route.continue();});
   const page=await context.newPage();
@@ -19,6 +19,11 @@ try{
   assert.equal(await status.textContent(),"PASS",await status.getAttribute("data-error")||"Fixture failed");
   const result=JSON.parse(await status.getAttribute("data-result"));
   assert.deepEqual(result,{version:"6.5.438",storageDenied:true,frameFetchDenied:true,workerFetchDenied:true,realWorker:true,pages:1});
+  await page.locator("#inspect").click();
+  await page.waitForFunction(()=>["PASS","FAIL"].includes(document.querySelector("#communication").textContent),{},{timeout:20000});
+  const comm=page.locator("#communication");assert.equal(await comm.textContent(),"PASS");
+  const reply=JSON.parse(await comm.getAttribute("data-result"));
+  assert.equal(reply.pages,1);assert.equal(reply.requestId,await comm.getAttribute("data-request-id"));assert.equal(reply.documentId,await comm.getAttribute("data-document-id"));assert.equal(await comm.getAttribute("data-transferred"),"true");
   assert.equal(harness.blockedHits(),0);
   assert.deepEqual(unexpected,[]);
   console.log("PASS: synthetic one-page PDF; distinct origin; parent storage denied; frame and probe worker fetch blocked; explicit PDF worker.");
