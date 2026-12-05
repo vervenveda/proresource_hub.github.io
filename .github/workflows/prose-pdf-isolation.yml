@@ -36,3 +36,6 @@ jobs:
         run: node scripts/test-prose-pdf-invalid.mjs
       - name: Synthetic isolation proof
         run: node scripts/test-prose-pdf-isolation.mjs
+
+      - name: Production processor HTTP contract
+        run: node scripts/test-prose-pdf-production-server.mjs
