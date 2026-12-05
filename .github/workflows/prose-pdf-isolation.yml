@@ -28,5 +28,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx --no-install playwright install --with-deps chromium
+      - name: Protocol regression
+        run: node scripts/test-prose-pdf-protocol.mjs
       - name: Synthetic isolation proof
         run: node scripts/test-prose-pdf-isolation.mjs
