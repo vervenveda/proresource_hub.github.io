@@ -1,0 +1,39 @@
+name: PROSE document interoperability browser regression
+on:
+  pull_request:
+    paths:
+      - 'Protools/PROSE/Editorial Suite/**'
+      - 'Protools/shared/sixbit-*.mjs'
+      - 'scripts/prose-docx-fixtures.mjs'
+      - 'scripts/test-prose-docx-browser.mjs'
+      - '.github/workflows/prose-docx-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Protools/PROSE/Editorial Suite/**'
+      - 'Protools/shared/sixbit-*.mjs'
+      - 'scripts/prose-docx-fixtures.mjs'
+      - 'scripts/test-prose-docx-browser.mjs'
+      - '.github/workflows/prose-docx-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interoperability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: node scripts/test-prose-integrity.mjs
+      - run: node --test tests/sixbit-docx-media.v1.test.mjs tests/sixbit-image-core.v1.test.mjs tests/sixbit-prose-image-adapter.v1.test.mjs
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Test official editor DOCX roundtrip
+        run: node scripts/test-prose-docx-browser.mjs
