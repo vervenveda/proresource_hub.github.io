@@ -5,7 +5,7 @@ const harness=await startHarness();let browser;
 try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({serviceWorkers:"block"});
-  const allowed=new Set([...["/","/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs","/invalid-fixtures.mjs"].map(p=>harness.parentOrigin+p),...["/frame","/frame.mjs?parent="+encodeURIComponent(harness.parentOrigin),"/protocol.mjs","/fixture.mjs","/limits.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
+  const allowed=new Set([...["/","/parent.mjs","/protocol.mjs","/fixture.mjs","/limits.mjs","/invalid-fixtures.mjs","/import-adapter.mjs"].map(p=>harness.parentOrigin+p),...["/frame","/frame.mjs?parent="+encodeURIComponent(harness.parentOrigin),"/protocol.mjs","/fixture.mjs","/limits.mjs","/probe.mjs","/engine/pdf.mjs","/engine/pdf.worker.mjs"].map(p=>harness.childOrigin+p)]);
   const unexpected=[];
   await context.route("**/*",route=>{const url=route.request().url();if(!allowed.has(url)){unexpected.push(url);return route.abort();}return route.continue();});
   const page=await context.newPage();
@@ -67,6 +67,24 @@ try{
    else assert.equal(reply.code,"NO_TEXT");
    assert.equal(await page.frameLocator("iframe").locator("#status").getAttribute("data-cleanup"),"terminated");
   }
+  await fresh();
+  const adapterResult=await page.evaluate(async origin=>{
+   const {extractPdf}=await import("/import-adapter.mjs");
+   const {fixture}=await import("/fixture.mjs");
+   const file=new Blob([fixture(2,true)],{type:"application/pdf"});
+   const options={processorOrigin:origin,syntheticLoopback:true,isCurrent:()=>true};
+   const before=document.querySelectorAll("iframe").length;
+   const result=await extractPdf(file,options);
+   const after=document.querySelectorAll("iframe").length;
+   const controller=new AbortController();const pending=extractPdf(file,{...options,signal:controller.signal});controller.abort();
+   const cancelled=await pending.then(()=>null,e=>e.code);
+   const invalid=await extractPdf(new Blob(["not a pdf"]),options).then(()=>null,e=>e.code);
+   const same=await extractPdf(file,{...options,processorOrigin:location.origin}).then(()=>null,e=>e.code);
+   return {result,before,after,cancelled,invalid,same,final:document.querySelectorAll("iframe").length};
+  },harness.childOrigin);
+  assert.equal(adapterResult.result.pages,2);assert.equal(adapterResult.result.text.match(/PROSE synthetic text/g)?.length,2);
+  assert.equal(adapterResult.before,adapterResult.after);assert.equal(adapterResult.before,adapterResult.final);
+  assert.equal(adapterResult.cancelled,"CANCELLED");assert.equal(adapterResult.invalid,"INVALID_PDF");assert.equal(adapterResult.same,"ISOLATION");
   assert.equal(harness.blockedHits(),0);
   assert.deepEqual(unexpected,[]);
   console.log("PASS: synthetic one-page PDF; distinct origin; parent storage denied; frame and probe worker fetch blocked; explicit PDF worker.");
