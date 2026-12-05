@@ -44,7 +44,9 @@ try{
  async function importFile(name,buffer){await input.setInputFiles({name,mimeType:mime,buffer});await page.waitForFunction(title=>document.querySelector("#prose-title").value===title,name.replace(/\.docx$/,""),{timeout:15000});}
  async function content(image){
   assert.equal(await page.locator("#prose-editor h1").textContent(),"Regression heading");
-  assert.equal(await page.locator("#prose-editor strong").textContent(),marker);
+  const boldParagraph=page.locator("#prose-editor p strong").filter({hasText:marker});
+  assert.equal(await boldParagraph.count(),1,"Expected one bold body-text marker");
+  assert.equal(await boldParagraph.textContent(),marker);
   assert.equal(await page.locator("#prose-editor td").textContent(),"Table cell");
   if(image){await page.waitForFunction(()=>{const i=document.querySelector("#prose-editor img");return i?.complete&&i.naturalWidth===2&&i.naturalHeight===2;});assert.equal(await page.locator("#prose-editor img").getAttribute("src"),"data:image/png;base64,"+png.toString("base64"));}
   else assert.equal(await page.locator("#prose-editor img").count(),0);
