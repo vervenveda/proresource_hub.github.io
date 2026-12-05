@@ -30,5 +30,7 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: Protocol regression
         run: node scripts/test-prose-pdf-protocol.mjs
+      - name: Resource lifecycle regression
+        run: node scripts/test-prose-pdf-limits.mjs
       - name: Synthetic isolation proof
         run: node scripts/test-prose-pdf-isolation.mjs
