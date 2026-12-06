@@ -6,6 +6,7 @@ on:
       - 'Protools/shared/pdf-isolation/**'
       - 'Protools/shared/vendor/pdfjs/**'
       - 'scripts/*prose-pdf*'
+      - 'scripts/fixtures/prose-stos-at05c.json'
       - '.github/workflows/prose-pdf-isolation.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: Protocol regression
         run: node scripts/test-prose-pdf-protocol.mjs
+      - name: STOS synthetic metadata compatibility
+        run: node scripts/test-prose-pdf-stos-compatibility.mjs
       - name: Resource lifecycle regression
         run: node scripts/test-prose-pdf-limits.mjs
       - name: Invalid PDF fixture regression

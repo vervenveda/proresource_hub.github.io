@@ -1,0 +1,37 @@
+{
+  "schema": "stos-prose-metadata-projection-v1",
+  "source": {
+    "repository": "vervenveda/proresource_hub.github.io",
+    "commit": "3ba2290accb9d782cbc0168926144428f83bb9b7",
+    "paths": [
+      "Protools/shared/pdf-isolation/protocol.mjs",
+      "Protools/shared/pdf-isolation/limits.mjs",
+      "Protools/shared/pdf-isolation/import-adapter.mjs"
+    ]
+  },
+  "request": {
+    "version": 1,
+    "type": "extract",
+    "requestId": "01000000000000000000000000000000",
+    "documentId": "04000000000000000000000000000000",
+    "inputBytes": 1024
+  },
+  "result": {
+    "version": 1,
+    "type": "text",
+    "requestId": "01000000000000000000000000000000",
+    "documentId": "04000000000000000000000000000000",
+    "pages": 2,
+    "textUnits": 64
+  },
+  "bounds": {
+    "maxBytes": 12582912,
+    "maxPages": 100,
+    "maxTextUtf16Units": 250000,
+    "workerMs": 10000
+  },
+  "nativeAuthority": false,
+  "transport": false,
+  "upload": false,
+  "productionEnabled": false
+}

@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {VERSION,MAX_BYTES,MAX_PAGES,validateRequest,validateResponse,response,consume,validateHello,readyReply,validateReady,validateCancel} from "../Protools/shared/pdf-isolation/protocol.mjs";
+import {MAX_CHARS,WORKER_MS,lifecycle} from "../Protools/shared/pdf-isolation/limits.mjs";
+const fixture=JSON.parse(readFileSync(new URL("fixtures/prose-stos-at05c.json",import.meta.url),"utf8"));
+assert.equal(fixture.schema,"stos-prose-metadata-projection-v1");
+assert.equal(fixture.source.repository,"vervenveda/proresource_hub.github.io");
+assert.equal(fixture.source.commit,"3ba2290accb9d782cbc0168926144428f83bb9b7");
+assert.deepEqual(fixture.bounds,{maxBytes:MAX_BYTES,maxPages:MAX_PAGES,maxTextUtf16Units:MAX_CHARS,workerMs:WORKER_MS});
+for(const k of ["nativeAuthority","transport","upload","productionEnabled"])assert.equal(fixture[k],false);
+// Synthetic signature-bearing bytes only. This is a wire schema test, not a valid PDF parsing test.
+const bytes=new ArrayBuffer(fixture.request.inputBytes);
+new Uint8Array(bytes).set(new TextEncoder().encode("%PDF-1.7"));
+const {version,type,requestId,documentId}=fixture.request;
+const req={version,type,requestId,documentId,bytes};
+assert.equal(version,VERSION);assert(validateRequest(req));
+const hello={version,type:"hello",requestId,documentId};
+assert(validateHello(hello));assert(validateReady(readyReply(hello),req));
+const text="😀".repeat(fixture.result.textUnits/2);
+const reply=response(req,fixture.result.pages,text);
+assert(validateResponse(reply,req));
+const source={},origin="https://processor.example.test";
+assert.equal(consume({source,origin,data:reply},source,origin,req),reply);
+const requestProjection={version:req.version,type:req.type,requestId:req.requestId,documentId:req.documentId,inputBytes:req.bytes.byteLength};
+const resultProjection={version:reply.version,type:reply.type,requestId:reply.requestId,documentId:reply.documentId,pages:reply.pages,textUnits:reply.text.length};
+assert.deepEqual(requestProjection,fixture.request);assert.deepEqual(resultProjection,fixture.result);
+for(const value of [requestProjection,resultProjection])for(const k of ["bytes","text","url","session","application","nativeAuthority"])assert(!Object.hasOwn(value,k));
+for(const bad of [{...req,version:2},{...req,bytes:new ArrayBuffer(7)},{...req,bytes:new ArrayBuffer(MAX_BYTES+1)},{...req,requestId:"invalid"},{...req,session:"forged"},{...req,application:"forged"}])assert(!validateRequest(bad));
+for(const bad of [{...reply,version:2},{...reply,requestId:"9".repeat(32)},{...reply,documentId:"9".repeat(32)},{...reply,pages:0},{...reply,pages:MAX_PAGES+1},{...reply,text:"x".repeat(MAX_CHARS+1)},{...reply,text:" "},{...reply,nativeAuthority:true}])assert(!validateResponse(bad,req));
+assert.equal(consume({source:{},origin,data:reply},source,origin,req),null);
+assert.equal(consume({source,origin:"https://other.example.test",data:reply},source,origin,req),null);
+assert(validateCancel({...hello,type:"cancel"},req));
+assert(!validateCancel({...hello,type:"cancel",documentId:"9".repeat(32)},req));
+// Distinct semantics: browser protocol accepts syntactically valid zero IDs;
+// native metadata contract rejects them. Do not silently claim exact acceptance parity.
+assert(validateRequest({...req,requestId:"0".repeat(32)}));
+assert(validateRequest({...req,documentId:"0".repeat(32)}));
+// Inspect and error replies are valid browser operations, but not projected to the STOS extract/text success fixture.
+assert(validateRequest({...req,type:"inspect"}));
+assert(validateResponse(response(req,1," "),req));
+assert.equal(response(req,1," ").code,"NO_TEXT");
+let callback,terminated=0,settled=0,cleared=0;
+const l=lifecycle({terminate:()=>terminated++,settle:()=>settled++,schedule:(fn,ms)=>{assert.equal(ms,WORKER_MS);callback=fn;return 1;},unschedule:()=>cleared++});
+callback();assert(!l.active);assert.equal(l.finish("OK",reply),false);
+assert.deepEqual([terminated,settled,cleared],[1,1,1]);
+console.log("PASS: STOS pinned synthetic projection agrees with actual PROSE protocol and limits; no transport or authority");
