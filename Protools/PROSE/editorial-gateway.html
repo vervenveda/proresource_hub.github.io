@@ -1056,6 +1056,16 @@
 #prose-feature-dialog::backdrop{background:rgba(20,24,21,.55)}
 #prose-feature-dialog .button{background:#292e2a;color:#faf8f0;border-radius:7px;font-size:16px;text-transform:none;font-weight:400}
 #prose-feature-dialog form{margin-top:16px}
+#paths .pillar-grid{grid-auto-rows:1fr;align-items:stretch}
+#paths .pillar-card{height:100%;box-sizing:border-box}
+#paths .pillar-open{margin-top:auto;width:100%;min-height:44px;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 8px;border:1px solid #292e2a;border-radius:7px;background:#292e2a;color:#faf8f0;font-family:inherit;font-size:16px;font-weight:400;text-align:center;letter-spacing:0;text-transform:none;cursor:pointer}
+#paths .pillar-open:hover,#paths .pillar-open:focus-visible,#prose-feature-dialog .button:hover,#prose-feature-dialog .button:focus-visible{background:#e8dfca;color:#292e2a;outline:2px solid #292e2a;outline-offset:2px}
+#prose-feature-dialog{width:min(520px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px);overflow:auto;text-align:center}
+#prose-feature-dialog .prose-path-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:20px;align-items:stretch}
+#prose-feature-dialog .button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;width:100%;height:100%;padding:8px;text-align:center;line-height:1.25;white-space:normal;letter-spacing:0;border:1px solid #292e2a}
+#prose-feature-dialog form .button{width:100%;min-height:44px}
+@media(max-width:440px){#prose-feature-dialog .prose-path-links{grid-template-columns:1fr}}
+
 @media(max-width:760px){.network-grid,.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .eyebrow,#main .hero .eyebrow{font-size:clamp(22px,5vw,33px)}.hero .hero-title{font-size:clamp(44px,12vw,66px)}.secondary-actions{grid-template-columns:1fr}.hero{min-height:0}.hero-inner{padding:66px 0}}
 @media(max-width:440px){.pillar-grid,.network-grid{grid-template-columns:1fr}}
 </style>
@@ -1258,30 +1268,30 @@
         <div class="section-heading reveal">
           <p class="kicker">The editorial journey</p>
           <h2 id="pathsTitle">Four Paths</h2>
-          <p class="section-intro">Choose the stage that matches the work in front of you from the searchable directories below.</p>
+          <p class="section-intro">Choose a path to open its dedicated collection of editorial and ecosystem resources.</p>
         </div>
 
         <div class="pillar-grid">
-          <a class="pillar-card reveal" style="--accent:#6f3349" href="Editorial Suite/editingsuite_index.html">
+          <article class="pillar-card reveal">
             <span class="pillar-number">01 · WRITE</span>
             <div><h3>Draft & Edit</h3><p>Enter the protected editorial suite for drafting, formatting, outlining, revising, versioning, and exporting.</p></div>
-            <span class="pillar-open">Enter <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="pillar-card reveal" style="--accent:#36586f" data-directory-category="Research" href="#editorialDirectory">
+            <button type="button" class="pillar-open" data-prose-path="write" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Editorial Tools</button>
+          </article>
+          <article class="pillar-card reveal">
             <span class="pillar-number">02 · RESEARCH</span>
             <div><h3>Context & Evidence</h3><p>Connect claims and ideas to sources, archives, education, history, verification, and transparent research tools.</p></div>
-            <span class="pillar-open">Research <span aria-hidden="true">↓</span></span>
-          </a>
-          <a class="pillar-card reveal" style="--accent:#a46d7f" data-directory-category="Inspiration" href="#editorialDirectory">
+            <button type="button" class="pillar-open" data-prose-path="research" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Research Tools</button>
+          </article>
+          <article class="pillar-card reveal">
             <span class="pillar-number">03 · INSPIRE</span>
             <div><h3>Art & Reflection</h3><p>Find visual, musical, emotional, and creative spaces that can deepen language and restore momentum.</p></div>
-            <span class="pillar-open">Inspiration <span aria-hidden="true">↓</span></span>
-          </a>
-          <a class="pillar-card reveal" style="--accent:#b48b45" data-directory-category="Publish &amp; Preserve" href="#editorialDirectory">
+            <button type="button" class="pillar-open" data-prose-path="inspire" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Creative Tools</button>
+          </article>
+          <article class="pillar-card reveal">
             <span class="pillar-number">04 · PRESERVE</span>
             <div><h3>Publish & Protect</h3><p>Prepare media, organize assets, share finished work, and preserve complete writing projects in local archives.</p></div>
-            <span class="pillar-open">Publishing Tools <span aria-hidden="true">↓</span></span>
-          </a>
+            <button type="button" class="pillar-open" data-prose-path="publish" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Publishing Tools</button>
+          </article>
         </div>
       </div>
     </section>
@@ -1591,9 +1601,13 @@
   audit();
   </script>
 
-<dialog id="prose-feature-dialog"><h2 id="prose-feature-title"></h2><p id="prose-feature-copy"></p><a class="button" id="prose-feature-link">Open tool</a><form method="dialog"><button class="button">Close</button></form></dialog>
+<dialog id="prose-feature-dialog" aria-labelledby="prose-feature-title" aria-describedby="prose-feature-copy"><h2 id="prose-feature-title"></h2><p id="prose-feature-copy"></p><div id="prose-feature-links" class="prose-path-links"></div><form method="dialog"><button class="button" type="submit" data-i18n-public>Close</button></form></dialog>
+<template id="prose-path-write"><a class="button" href="Editorial Suite/editingsuite_index.html" data-i18n-public>Editorial Suite</a><a class="button" href="Editorial Suite/editingsuite_index.html?templates=1" data-i18n-public>Template Library</a><a class="button" href="Handwriting Lab/handwriting-lab.html" data-i18n-public>Handwriting Lab</a><a class="button" href="writers-studio.html" data-i18n-public>Writers Studio</a></template>
+<template id="prose-path-research"><a class="button" href="https://vervenveda.com/#directory" data-i18n-public>Ecosystem Directory</a><a class="button" href="https://vervenveda.github.io/PLERASearch.github.io/apps/PLERA_Search_Gate_index.html" data-i18n-public>PLERA Search Gate</a><a class="button" href="../Evidence_Citation_Studio/index.html" data-i18n-public>Evidence &amp; Citation Studio</a><a class="button" href="https://vervenveda.github.io/Arshif.github.io/" data-i18n-public>Arshif Archives</a></template>
+<template id="prose-path-inspire"><a class="button" href="https://vervenveda.github.io/bazaarart.github.io/" data-i18n-public>Bazaar Art</a><a class="button" href="https://vervenveda.github.io/the_refrain.github.io/" data-i18n-public>The Refrain</a><a class="button" href="https://vervenveda.github.io/aurora.github.io/" data-i18n-public>Aurora</a><a class="button" href="https://vervenveda.github.io/myartgallery.github.io/" data-i18n-public>My Art Gallery</a></template>
+<template id="prose-path-publish"><a class="button" href="../SixBit_Bun_index.html" data-i18n-public>SixBit Bun</a><a class="button" href="../KhaeZip™_index.html" data-i18n-public>KhaeZip</a><a class="button" href="../FleaPit™_media_hub_Index.html" data-i18n-public>FleaPit</a><a class="button" href="https://vervenveda.github.io/333.github.io/" data-i18n-public>333 Network</a></template>
 <script>
-(()=>{const d=document.getElementById("prose-feature-dialog");let trigger;d.setAttribute("aria-labelledby","prose-feature-title");document.querySelectorAll(".pillar-card").forEach(a=>a.addEventListener("click",e=>{if(!d.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;document.getElementById("prose-feature-title").textContent=a.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=a.querySelector("p").textContent;const link=document.getElementById("prose-feature-link");link.href=a.href;link.dataset.directoryCategory=a.dataset.directoryCategory||"";link.onclick=()=>d.close();d.showModal()}));d.addEventListener("close",()=>trigger?.focus());})();
+(()=>{const d=document.getElementById("prose-feature-dialog"),links=document.getElementById("prose-feature-links");let trigger;document.querySelectorAll("#paths [data-prose-path]").forEach(button=>button.addEventListener("click",()=>{const card=button.closest(".pillar-card"),template=document.getElementById("prose-path-"+button.dataset.prosePath);if(!template)return;trigger=button;document.getElementById("prose-feature-title").textContent=card.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=card.querySelector("p").textContent;links.replaceChildren(template.content.cloneNode(true));if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");links.querySelector("a")?.focus();}));d.addEventListener("close",()=>trigger?.focus());d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});})();
 window.KhaemenesClassToolsConfigV1={id:"prose-gateway",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[
 {type:"link",label:"Write",href:"Editorial Suite/editingsuite_index.html"},
 {type:"link",label:"Resume",href:"Editorial Suite/editingsuite_index.html?resume=1"},
