@@ -183,6 +183,11 @@ document.querySelectorAll("[data-prh-feature-open]").forEach(trigger=>{
  dialog.addEventListener("click",event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 });
 </script>
+<style id="prh-anchor-clearance">
+/* Keep section starts below the complete sticky navigation stack, including wrapped header actions. */
+main section[id]{scroll-margin-top:var(--prh-anchor-clearance,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px) + 100px + 12px))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 <!-- Verve N Veda Beta Program -->
 
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
@@ -204,6 +209,32 @@ if(window.VNV_HEADER?.mount){
     ]
   });
 }
+</script>
+<script id="prh-anchor-clearance-sync">
+(()=>{
+ const root=document.documentElement;
+ const header=document.getElementById("vnvHeaderAutoPopulate");
+ if(!header)return;
+ function sync(){
+  const top=parseFloat(getComputedStyle(header).top)||0;
+  const clearance=Math.ceil(top+header.getBoundingClientRect().height+12);
+  root.style.setProperty("--prh-anchor-clearance",clearance+"px");
+ }
+ sync();
+ if(typeof ResizeObserver==="function"){
+  const observer=new ResizeObserver(sync);
+  observer.observe(header);
+  for(const el of document.querySelectorAll("#vnvTickerAutoPopulate,#vnv333Ticker"))observer.observe(el);
+ }
+ window.addEventListener("resize",sync,{passive:true});
+ window.addEventListener("load",()=>{
+  sync();
+  if(location.hash==="#categories"||location.hash==="#catalog"){
+   const target=document.querySelector(location.hash);
+   if(target&&target.getBoundingClientRect().top<parseFloat(getComputedStyle(root).getPropertyValue("--prh-anchor-clearance")))target.scrollIntoView({block:"start",behavior:"instant"});
+  }
+ },{once:true});
+})();
 </script>
 <script id="prh-class-tools-config">
 window.KhaemenesClassToolsConfigV1=Object.freeze({
