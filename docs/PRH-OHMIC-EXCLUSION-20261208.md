@@ -1,0 +1,3 @@
+# PRH — OHMIC public discovery exclusion
+
+Owner instructed that OHMIC Foundry remain sovereign backend infrastructure and not appear in public tool lists. Removed its two entries from root TOOLS, root feature pop-up, category gateway TOOLS, dedicated design category listings, both alternate root directory lists and featured IDs, and local public registry. Preserved every application file and access route. Empty design category remains a valid landing. No access-control changes. VNV companion PR #64 handles master directory and catalog discovery. Static route-string checks on changed HTML only; full browser and broader inbound-reference checks pending. Aranaea Diagnostics held pending exact approved route.
