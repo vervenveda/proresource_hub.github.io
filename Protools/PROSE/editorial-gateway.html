@@ -1062,6 +1062,8 @@
 #paths .pillar-open:hover,#paths .pillar-open:focus-visible,#prose-feature-dialog .button:hover,#prose-feature-dialog .button:focus-visible{background:#e8dfca;color:#292e2a;outline:2px solid #292e2a;outline-offset:2px}
 #prose-feature-dialog{width:min(520px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px);overflow:auto;text-align:center}
 #prose-feature-dialog .prose-path-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:20px;align-items:stretch}
+#prose-feature-dialog .prose-network-gateway,#prose-feature-dialog .prose-communication-note{grid-column:1/-1}
+#prose-feature-dialog .prose-communication-note{margin:7px 0 0;font-size:16px;line-height:1.5}
 #prose-feature-dialog .button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;width:100%;height:100%;padding:8px;text-align:center;line-height:1.25;white-space:normal;letter-spacing:0;border:1px solid #292e2a}
 #prose-feature-dialog form .button{width:100%;min-height:44px}
 @media(max-width:440px){#prose-feature-dialog .prose-path-links{grid-template-columns:1fr}}
@@ -1288,9 +1290,9 @@
             <button type="button" class="pillar-open" data-prose-path="inspire" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Creative Tools</button>
           </article>
           <article class="pillar-card reveal">
-            <span class="pillar-number">04 · PRESERVE</span>
-            <div><h3>Publish & Protect</h3><p>Prepare media, organize assets, share finished work, and preserve complete writing projects in local archives.</p></div>
-            <button type="button" class="pillar-open" data-prose-path="publish" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Publishing Tools</button>
+            <span class="pillar-number">04 · CONNECT</span>
+            <div><h3>Communication</h3><p>Connect with the 333 Network through direct contact, meeting rooms, correspondence, and creative community workspaces.</p></div>
+            <button type="button" class="pillar-open" data-prose-path="communication" aria-haspopup="dialog" aria-controls="prose-feature-dialog" data-i18n-public>Communication</button>
           </article>
         </div>
       </div>
@@ -1605,7 +1607,7 @@
 <template id="prose-path-write"><a class="button" href="Editorial Suite/editingsuite_index.html" data-i18n-public>Editorial Suite</a><a class="button" href="Editorial Suite/editingsuite_index.html?templates=1" data-i18n-public>Template Library</a><a class="button" href="Handwriting Lab/handwriting-lab.html" data-i18n-public>Handwriting Lab</a><a class="button" href="writers-studio.html" data-i18n-public>Writers Studio</a></template>
 <template id="prose-path-research"><a class="button" href="https://vervenveda.com/#directory" data-i18n-public>Ecosystem Directory</a><a class="button" href="https://vervenveda.github.io/PLERASearch.github.io/apps/PLERA_Search_Gate_index.html" data-i18n-public>PLERA Search Gate</a><a class="button" href="../Evidence_Citation_Studio/index.html" data-i18n-public>Evidence &amp; Citation Studio</a><a class="button" href="https://vervenveda.github.io/Arshif.github.io/" data-i18n-public>Arshif Archives</a></template>
 <template id="prose-path-inspire"><a class="button" href="https://vervenveda.github.io/bazaarart.github.io/" data-i18n-public>Bazaar Art</a><a class="button" href="https://vervenveda.github.io/the_refrain.github.io/" data-i18n-public>The Refrain</a><a class="button" href="https://vervenveda.github.io/aurora.github.io/" data-i18n-public>Aurora</a><a class="button" href="https://vervenveda.github.io/myartgallery.github.io/" data-i18n-public>My Art Gallery</a></template>
-<template id="prose-path-publish"><a class="button" href="../SixBit_Bun_index.html" data-i18n-public>SixBit Bun</a><a class="button" href="../KhaeZip™_index.html" data-i18n-public>KhaeZip</a><a class="button" href="../FleaPit™_media_hub_Index.html" data-i18n-public>FleaPit</a><a class="button" href="https://vervenveda.github.io/333.github.io/" data-i18n-public>333 Network</a></template>
+<template id="prose-path-communication"><a class="button prose-network-gateway" href="https://vervenveda.github.io/333.github.io/" data-i18n-public>333 Network</a><a class="button" href="https://vervenveda.github.io/333.github.io/app/HOLLO_333_direct_connect_index.html" data-i18n-public>HOLLO™</a><a class="button" href="https://vervenveda.github.io/333.github.io/app/KANSEE_333_meeting_rooms_index.html" data-i18n-public>KANSEE™</a><a class="button" href="https://vervenveda.github.io/333.github.io/app/EVen_mail_index.html" data-i18n-public>E=Ven Mail</a><a class="button" href="https://vervenveda.github.io/333.github.io/app/Bazaar_Art_Live_index.html" data-i18n-public>Bazaar Art Live</a><p class="prose-communication-note" data-i18n-public>Local-first workspaces. Hosted calling, mail delivery, and live synchronization are not yet commissioned.</p></template>
 <script>
 (()=>{const d=document.getElementById("prose-feature-dialog"),links=document.getElementById("prose-feature-links");let trigger;document.querySelectorAll("#paths [data-prose-path]").forEach(button=>button.addEventListener("click",()=>{const card=button.closest(".pillar-card"),template=document.getElementById("prose-path-"+button.dataset.prosePath);if(!template)return;trigger=button;document.getElementById("prose-feature-title").textContent=card.querySelector("h3").textContent;document.getElementById("prose-feature-copy").textContent=card.querySelector("p").textContent;links.replaceChildren(template.content.cloneNode(true));if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");links.querySelector("a")?.focus();}));d.addEventListener("close",()=>trigger?.focus());d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});})();
 window.KhaemenesClassToolsConfigV1={id:"prose-gateway",toggleLabel:"Tools",ariaLabel:"Editorial tools",tools:[
