@@ -1,0 +1,3 @@
+# PROSE gateway template access — 2026-12-08
+
+Owner visually approved the existing gateway and editorial suite and requested the middle hero button open the template directory instead of duplicating editor entry. Changed only the middle anchor label and destination from New Document (?new=1) to Template Library (?templates=1). The core launch handler explicitly calls activatePanel("templates") for this parameter; the existing suite entrance already uses it. Resume Writing and Library anchors retained verbatim. No editor/core/storage/CSS/other routes changed. Static route checks passed; deployed browser verification pending. New document capability remains in the editor.
