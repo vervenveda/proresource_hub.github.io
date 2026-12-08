@@ -28,6 +28,26 @@
 .vnv-global-panel{position:absolute;right:0;top:36px;width:min(300px,calc(100vw - 20px));padding:10px;border:1px solid rgba(238,232,220,.22);border-radius:7px;background:#17201f;box-shadow:0 18px 40px rgba(0,0,0,.28)}.vnv-global-panel p{margin:3px 5px 8px;color:#aaa294;font-size:16px;letter-spacing:.1em;text-transform:uppercase}.vnv-global-panel a{display:block;padding:9px 10px;border-radius:5px;color:#eee8dc;font-size:16px}.vnv-global-panel a:hover,.vnv-global-panel a:focus-visible{background:#22302e}
 @media(max-width:760px){.vnv-global-strip{grid-template-columns:minmax(0,1fr) auto}.vnv-global-links{display:none}.vnv-global-copy small{display:none}}@media print{.vnv-global-strip{display:none!important}}
 </style>
+<style id="prh-reading-standard">
+body{font-family:"Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif;font-size:18px;line-height:1.7;font-weight:400;color:#243038;background:#f4f0e7}
+.prh-breadcrumb{text-align:center;padding:12px 20px;font-size:16px;line-height:1.7;background:#fbf9f4;color:#243038}
+.hero{background:#243038;color:#fbf9f4;padding:56px 0}
+.hero .eyebrow{font:400 33px/1.3 Cinzel,Georgia,serif;color:#fbf9f4;letter-spacing:0;text-transform:none}
+.hero h1{font:400 66px/1.15 Cinzel,Georgia,serif;color:#fbf9f4;overflow-wrap:anywhere}
+.hero .lead{font-size:24px;line-height:1.7;color:#fbf9f4;max-width:65ch;text-align:left}
+.hero .note{font-size:18px;border-radius:7px;color:#243038;background:#fbf9f4}
+.hero .category-trigger{background:#fbf9f4;color:#243038;border-color:#fbf9f4}
+.section h2{text-align:center;font-family:Cinzel,Georgia,serif;font-weight:400}
+.section p.intro{max-width:70ch;margin:16px auto 28px;text-align:left;font-size:18px;line-height:1.7}
+.cat p,.tool p{font-size:18px;line-height:1.7;text-align:left}
+.cat h3,.tool h3{text-align:center;font-weight:400;overflow-wrap:anywhere}
+.cat small,.tool small,.drawer-k{font-size:16px;font-weight:400}
+.cat,.tool,.drawer,.field,.drawer-link,.close{border-radius:7px}
+.cat span,.tool a{display:block;margin-top:auto;padding:10px 14px;text-align:center;background:#243038;color:#fbf9f4!important;border-radius:7px;font-weight:400}
+.cat p,.tool p{margin-bottom:16px}
+footer{background:#243038;color:#fbf9f4;font-size:14px;text-align:center;padding:28px 20px 90px}
+@media(max-width:620px){.hero h1{font-size:clamp(36px,10vw,66px)}.hero .eyebrow{font-size:clamp(24px,6vw,33px)}.hero .lead{font-size:clamp(18px,5vw,24px)}}
+</style>
 </head>
 <body>
 <div class="overlay" id="overlay"><aside class="drawer">
@@ -36,10 +56,13 @@
 <div class="drawer-list" id="drawerList"></div>
 </aside></div>
 
-<main>
+<nav class="prh-breadcrumb" aria-label="Breadcrumb"><a href="https://vervenveda.com/" data-i18n-public>Verve N Veda</a> <span aria-hidden="true">›</span> <span aria-current="page">ProReSources</span></nav>
+<main id="main">
 <section class="hero"><div class="shell"><p class="eyebrow" data-i18n-public data-i18n-domain="technology">Professional Resource Hub</p><h1>ProReSources</h1><p class="lead" data-i18n-public data-i18n-domain="technology">Research, writing, design, media, systems thinking, production, and technical work — organized with less noise and more room to think.</p><div class="note" data-i18n-public data-i18n-domain="technology">Local-first where possible · browser-based · no unnecessary dependencies</div><div class="category-menu-action"><button type="button" id="menuBtn" class="category-trigger" aria-controls="overlay" aria-expanded="false" data-i18n-public data-i18n-domain="technology">Browse categories</button></div></div></section>
+<section class="section" id="about"><div class="shell"><h2 data-i18n-public>About ProReSources</h2><p class="intro" data-i18n-public>ProReSources brings together free professional browser-based workspaces for research, writing, design, production and technical work. Tools are local-first where possible, with connected services where needed.</p></div></section>
 <section class="section" id="categories"><div class="shell"><h2 data-i18n-public data-i18n-domain="technology">Tool Categories</h2><p class="intro" data-i18n-public data-i18n-domain="technology">A cleaner doorway into the existing ProTools collection.</p><div class="cat-grid" id="catGrid"></div></div></section>
 <section class="section catalog" id="catalog"><div class="shell"><h2 data-i18n-public data-i18n-domain="technology">Professional Tools</h2><p class="intro" data-i18n-public data-i18n-domain="technology">Live public tools, presented simply.</p><div class="filters"><input class="field" id="search" placeholder="Search tools…"><select class="field" id="filter"><option value="all">All categories</option></select></div><div class="tool-grid" id="toolGrid"></div><div class="empty" id="empty">No tools match this search.</div></div></section>
+<section class="section" id="support"><div class="shell"><h2 data-i18n-public>Keeping Knowledge Free</h2><p class="intro" data-i18n-public>Voluntary donations help support hosting, maintenance, accessibility and the continued development of free professional resources. Access never depends on donating.</p><div style="text-align:center"><a class="category-trigger" style="display:inline-block;text-decoration:none" href="https://buy.stripe.com/aFa8wQ5xf9Scf65caT4AU0s" data-i18n-public>Support Our Mission</a></div></div></section>
 </main>
 <footer><div class="shell">ProReSources · Verve N Veda · Professional browser-based tools</div></footer>
 
@@ -63,10 +86,10 @@ function renderTools(){
 }
 function renderDrawer(q=""){
  drawerList.innerHTML="";
- CATS.filter(c=>(c[1]+" "+c[2]).toLowerCase().includes(q.toLowerCase())).forEach(c=>{const a=document.createElement("a");a.className="drawer-link";a.href="#catalog";a.innerHTML=`<div><strong>${c[1]}</strong><small>${c[2]}</small></div><span>→</span>`;a.onclick=e=>{e.preventDefault();filter.value=c[0];renderTools();closeMenu();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})};drawerList.appendChild(a)});
+ CATS.filter(c=>TOOLS.some(t=>t.category===c[0])&&(c[1]+" "+c[2]).toLowerCase().includes(q.toLowerCase())).forEach(c=>{const a=document.createElement("a");a.className="drawer-link";a.href="#catalog";a.innerHTML=`<div><strong>${c[1]}</strong><small>${c[2]}</small></div><span>→</span>`;a.onclick=e=>{e.preventDefault();filter.value=c[0];renderTools();closeMenu();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})};drawerList.appendChild(a)});
 }
 const overlay=document.getElementById("overlay");function openMenu(){overlay.classList.add("open");document.body.classList.add("menu-open");document.getElementById("menuBtn").setAttribute("aria-expanded","true");drawerSearch.focus()}function closeMenu(){overlay.classList.remove("open");document.body.classList.remove("menu-open");document.getElementById("menuBtn").setAttribute("aria-expanded","false");document.getElementById("menuBtn").focus()}
-document.getElementById("menuBtn").onclick=openMenu;document.getElementById("closeBtn").onclick=closeMenu;overlay.onclick=e=>{if(e.target===overlay)closeMenu()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.getElementById("menuBtn").onclick=openMenu;document.getElementById("closeBtn").onclick=closeMenu;overlay.onclick=e=>{if(e.target===overlay)closeMenu()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))closeMenu()});
 drawerSearch.oninput=()=>renderDrawer(drawerSearch.value);search.oninput=renderTools;filter.onchange=renderTools;
 renderCats();renderTools();renderDrawer();
 </script>
@@ -113,7 +136,7 @@ body{font-family:"Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif;font-
 
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"ProReSources Quick Links",max:14});</script>
+<script>window.VNV_TICKER?.autoPopulate({label:"ProReSources Quick Links",max:14});</script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
 <script>
 if(window.VNV_HEADER?.mount){
@@ -131,6 +154,20 @@ if(window.VNV_HEADER?.mount){
   });
 }
 </script>
+<script id="prh-class-tools-config">
+window.KhaemenesClassToolsConfigV1=Object.freeze({
+ id:"proresources-landing",match:()=>true,toggleLabel:"Tools",ariaLabel:"ProReSources tools",
+ tools:[
+ {type:"link",label:"Categories",href:"#categories"},
+ {type:"link",label:"Directory",href:"#catalog"},
+ {type:"link",label:"PROSE",href:"./Protools/PROSE/editorial-gateway.html"},
+ {type:"link",label:"Search",href:"./Protools/PLERA™ Search Gate_index.html"},
+ {type:"link",label:"KhaeZip",href:"./Protools/KhaeZip™_index.html"},
+ {type:"help",label:"Instructions"}
+ ],help:{title:"ProReSources Tools",paragraphs:["Browse categories or search the directory to find the tools you need. These shortcuts open existing workspaces without altering your documents or records."]}
+});
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 <!-- Opt-in read-only page audit; never runs for ordinary visitors. -->
 <script id="vnv-page-audit-optin-loader">
@@ -142,6 +179,6 @@ if(new URLSearchParams(location.search).get("page_audit")==="1"){
 </script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
-<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261202-universal-rc5" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261203-universal-rc12" defer></script>
 </body></html>
