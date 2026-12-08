@@ -1,0 +1,3 @@
+# PROSE Four Paths — 2026-12-08
+
+Owner approved focused resource pop-ups and requested symmetrical charcoal buttons. Replaced four redundant card links with four native buttons, each 44px high, full width, centered, charcoal/cream, 7px radius. Preserved the existing 2x2 cards and responsive stack. Reused existing native dialog; four distinct groups of four resources, symmetric 2x2 resource buttons, keyboard focus restoration and backdrop dismissal. Destination references checked against VNV master registry and existing PROSE template route. No editor, storage, header, hero buttons, or searchable directory changes. Static source assertions passed; browser layout, keyboard, translation and live destination checks pending.
