@@ -99,20 +99,6 @@
       "resolvedRelativeRoute": "./Protools/KhaeZip™_index.html"
     },
     {
-      "id": "ohmic-gateway",
-      "title": "OHMIC Foundry™ CAD Gateway",
-      "category": "design",
-      "path": "Ohmic_CAD_index.html",
-      "resolvedRelativeRoute": "./Protools/Ohmic_CAD_index.html"
-    },
-    {
-      "id": "ohmic-studio",
-      "title": "OHMIC Foundry™ Protected CAD Studio",
-      "category": "design",
-      "path": "Ohmic_CAD_Studio.html",
-      "resolvedRelativeRoute": "./Protools/Ohmic_CAD_Studio.html"
-    },
-    {
       "id": "prose-gateway",
       "title": "PROSE™ Editorial & Inspiration Gateway",
       "category": "writing",
@@ -303,6 +289,7 @@
     "RouteKeeper and One Door are private Administration applications and are intentionally excluded.",
     "The Evidence & Citation Studio public card uses Evidence_Citation_Studio/index.html.",
     "Lab Resource Cloud is a violet companion tool to Evidence & Citation Studio and should appear beside it in directory renderers that honor the public registry.",
-    "The extensionless root item named Evidence_Citation_Studio_index was not used as a public route."
+    "The extensionless root item named Evidence_Citation_Studio_index was not used as a public route.",
+    "OHMIC Foundry gateway and studio are sovereign backend infrastructure excluded from public tool discovery; source files preserved."
   ]
 }
